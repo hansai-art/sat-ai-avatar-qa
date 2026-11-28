@@ -1,26 +1,26 @@
 {
-  "date": "2026-11-14",
-  "scope": "使用者提供資料夾內 Q001 至 Q066 的全部 66 筆問答紀錄，逐筆讀取正文與後續補充。另保留原版 CLASS 存檔映射，不代表平台未提供的其他頁面。 另核對本次可讀的「全部單元」第 1–2 頁，逐筆對照列於 classroomImports。",
+  "date": "2026-11-28",
+  "scope": "使用者提供資料夾內 Q001 至 Q066 的全部 66 筆問答紀錄，逐筆讀取正文與後續補充。另保留原版 CLASS 存檔映射，不代表平台未提供的其他頁面。 另核對上課教室「全部單元」第 1–2 頁，2026-11-28 也看過第 3–7 頁，沒有新的提問或回覆，逐筆對照列於 classroomImports。",
   "summary": {
     "sourceRecords": 66,
     "recordsWithQuestions": 61,
     "nonQuestionRecords": 5,
     "mappedSubquestions": 104,
-    "publishedQuestions": 75,
-    "addedQuestions": 40
+    "publishedQuestions": 80,
+    "addedQuestions": 45
   },
   "ranking": "首頁「新手最常卡住」依 09/12 第一筆跟課實作提問之後的不同留言串數排序，同數再看全部留言串數與最近提問日期，其餘題目依全部留言串數排序。只算原始紀錄，上課教室與公開留言的匯入紀錄，舊課堂存檔對照與後續補圖不另計，同一則留言拆成多題時各算一次。頁面不顯示人數，新增題目或來源後執行 npm run rank 重新統計。",
   "priorityQuestionIds": [
     "qa-000051",
-    "qa-000003",
     "qa-000053",
+    "qa-000003",
     "qa-000006",
+    "qa-000005",
+    "qa-000050",
+    "qa-000072",
     "qa-000055",
     "qa-000054",
-    "qa-000001",
-    "qa-000002",
-    "qa-000056",
-    "qa-000015"
+    "qa-000001"
   ],
   "followupsPending": [],
   "limitations": [
@@ -1301,20 +1301,165 @@
     }
   ],
   "classroomImports": {
-    "checkedAt": "2026-11-14",
+    "checkedAt": "2026-11-28",
     "sourceUrl": "https://sat.cool/classroom/201",
     "pagesReviewed": [
       1,
       2
     ],
-    "pagesShownInExport": 6,
+    "pagesShownInExport": 7,
     "summary": {
-      "threadsReviewed": 21,
-      "newQuestions": 11,
-      "updatedQuestions": 7,
-      "screenshotRefsInExports": 16
+      "threadsReviewed": 30,
+      "newQuestions": 16,
+      "updatedQuestions": 11,
+      "screenshotRefsInExports": 22
     },
     "records": [
+      {
+        "recordId": "CLASS-40",
+        "date": "2026-11-27",
+        "page": 1,
+        "lesson": "不分單元",
+        "replyDates": [
+          "2026-11-28"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000076",
+            "part": "每個單元要丟哪個講義檔案"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-39",
+        "date": "2026-11-26",
+        "page": 1,
+        "lesson": "CH 1-7｜如何切換模型？讓 AI 分身給你判斷建議",
+        "replyDates": [
+          "2026-11-26"
+        ],
+        "screenshotRefs": 1,
+        "subquestions": [
+          {
+            "questionId": "qa-000077",
+            "part": "新增其他家的模型與設定介面改版"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-38",
+        "date": "2026-11-25",
+        "page": 1,
+        "lesson": "不分單元",
+        "replyDates": [
+          "2026-11-26"
+        ],
+        "screenshotRefs": 1,
+        "subquestions": [
+          {
+            "questionId": "qa-000078",
+            "part": "介面、人格與技能說明加中文翻譯"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-37",
+        "date": "2026-11-25",
+        "page": 1,
+        "lesson": "CH 3-2｜MCP 實戰操作！台灣政府公開資料 MCP Hub",
+        "replyDates": [
+          "2026-11-26"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000079",
+            "part": "在公司用 MCP 讀內網資料"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-36",
+        "date": "2026-11-19",
+        "page": 1,
+        "lesson": "CH 1-4-1｜Hermes Agent 安裝終端機 CLI 與 TUI（PC 版本）",
+        "replyDates": [
+          "2026-11-23"
+        ],
+        "screenshotRefs": 1,
+        "subquestions": [
+          {
+            "questionId": "qa-000050",
+            "part": "PC 安裝停在最後一步"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-35",
+        "date": "2026-11-18",
+        "page": 1,
+        "lesson": "CH 1-4-1｜Hermes Agent 安裝終端機 CLI 與 TUI（PC 版本）",
+        "replyDates": [
+          "2026-11-19",
+          "2026-11-23"
+        ],
+        "screenshotRefs": 1,
+        "subquestions": [
+          {
+            "questionId": "qa-000005",
+            "part": "要不要買 VPS 讓 Hermes 24 小時運作"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-34",
+        "date": "2026-11-15",
+        "page": 1,
+        "lesson": "CH 1-4-1｜Hermes Agent 安裝終端機 CLI 與 TUI（PC 版本）",
+        "replyDates": [
+          "2026-11-15"
+        ],
+        "screenshotRefs": 1,
+        "subquestions": [
+          {
+            "questionId": "qa-000080",
+            "part": "Windows 智慧型應用程式控制擋下安裝"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-33",
+        "date": "2026-11-14",
+        "page": 1,
+        "lesson": "CH 2-6｜如何蒸餾個人或團隊的創意思考框架？拆解 SOP 與判斷規則",
+        "replyDates": [
+          "2026-11-15"
+        ],
+        "screenshotRefs": 1,
+        "subquestions": [
+          {
+            "questionId": "qa-000053",
+            "part": "ChatGPT 訂閱五小時用量上限"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-32",
+        "date": "2026-11-14",
+        "page": 1,
+        "lesson": "CH 1-3-1｜Hermes Agent 下載安裝指南（PC 版本）",
+        "replyDates": [
+          "2026-11-15"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000072",
+            "part": "把 Hermes 裝在 VM 虛擬機"
+          }
+        ]
+      },
       {
         "recordId": "CLASS-31",
         "date": "2026-11-13",
@@ -1337,7 +1482,8 @@
         "page": 1,
         "lesson": "CH 9-1｜課後行動指南：反待辦清單、先建評測、生產力 J 曲線",
         "replyDates": [
-          "2026-11-12"
+          "2026-11-12",
+          "2026-11-13"
         ],
         "screenshotRefs": 0,
         "subquestions": [
@@ -1665,16 +1811,28 @@
       "total": 7,
       "afterOpen": 7
     },
+    "qa-000053": {
+      "total": 4,
+      "afterOpen": 4
+    },
     "qa-000003": {
       "total": 6,
       "afterOpen": 3
     },
-    "qa-000053": {
-      "total": 3,
-      "afterOpen": 3
-    },
     "qa-000006": {
       "total": 6,
+      "afterOpen": 2
+    },
+    "qa-000005": {
+      "total": 3,
+      "afterOpen": 2
+    },
+    "qa-000050": {
+      "total": 2,
+      "afterOpen": 2
+    },
+    "qa-000072": {
+      "total": 2,
       "afterOpen": 2
     },
     "qa-000055": {
@@ -1686,14 +1844,6 @@
       "afterOpen": 2
     },
     "qa-000001": {
-      "total": 2,
-      "afterOpen": 2
-    },
-    "qa-000002": {
-      "total": 2,
-      "afterOpen": 2
-    },
-    "qa-000056": {
       "total": 2,
       "afterOpen": 2
     },
@@ -1733,11 +1883,15 @@
       "total": 3,
       "afterOpen": 0
     },
-    "qa-000030": {
+    "qa-000002": {
       "total": 2,
-      "afterOpen": 1
+      "afterOpen": 2
     },
-    "qa-000005": {
+    "qa-000056": {
+      "total": 2,
+      "afterOpen": 2
+    },
+    "qa-000030": {
       "total": 2,
       "afterOpen": 1
     },
@@ -1752,6 +1906,26 @@
     "qa-000024": {
       "total": 2,
       "afterOpen": 0
+    },
+    "qa-000076": {
+      "total": 1,
+      "afterOpen": 1
+    },
+    "qa-000077": {
+      "total": 1,
+      "afterOpen": 1
+    },
+    "qa-000078": {
+      "total": 1,
+      "afterOpen": 1
+    },
+    "qa-000079": {
+      "total": 1,
+      "afterOpen": 1
+    },
+    "qa-000080": {
+      "total": 1,
+      "afterOpen": 1
     },
     "qa-000075": {
       "total": 1,
@@ -1793,19 +1967,11 @@
       "total": 1,
       "afterOpen": 1
     },
-    "qa-000072": {
-      "total": 1,
-      "afterOpen": 1
-    },
     "qa-000073": {
       "total": 1,
       "afterOpen": 1
     },
     "qa-000074": {
-      "total": 1,
-      "afterOpen": 1
-    },
-    "qa-000050": {
       "total": 1,
       "afterOpen": 1
     },
@@ -1963,9 +2129,9 @@
     }
   },
   "publicImports": {
-    "checkedAt": "2026-11-14",
+    "checkedAt": "2026-11-28",
     "sourceUrl": "https://sat.cool/course/201/comment",
-    "note": "公開課程留言中，Q001 至 Q066 之後新增的留言串。",
+    "note": "公開課程留言中，Q001 至 Q066 之後新增的留言串。2026-11-28 再核對一次，11/12 之後只有一則與課程無關的廣告留言，不列入。",
     "records": [
       {
         "recordId": "PUB-01",
