@@ -22,7 +22,7 @@ import {LIVE} from '../lib/live.mjs';
           <label for="live-email">Email</label>
           <input id="live-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" />
           <label for="live-question">想在直播聽到什麼問題？<span class="live-optional">選填</span></label>
-          <textarea id="live-question" name="question" rows="4" maxlength="2000" placeholder="例如：課程裡的步驟跟現在的畫面不一樣，要怎麼調整？"></textarea>
+          <textarea id="live-question" name="question" rows="4" maxlength="2000" placeholder="例如：Claude Duet 跟課程裡的 Hermes Agent 可以一起用嗎？"></textarea>
           <div class="live-hp" aria-hidden="true"><label>網站<input name="website" tabindex="-1" autocomplete="off" /></label></div>
           <button type="submit" class="primary-button live-submit">寄給我直播連結</button>
           <p class="live-error" role="alert" hidden></p>
@@ -117,7 +117,7 @@ import {LIVE} from '../lib/live.mjs';
   const errorBox = form.querySelector<HTMLElement>('.live-error')!;
   const submit = form.querySelector<HTMLButtonElement>('.live-submit')!;
   const endpoint = box.dataset.endpoint || '';
-  const STORE = 'qa-live-1130';
+  const STORE = 'qa-live-1218';
 
   type Result = {email: string; liveUrl: string; calendarUrl: string; sent: boolean; asked: boolean};
 

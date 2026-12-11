@@ -3,12 +3,12 @@
 // 直播連結只放在 Apps Script 專案裡，不要提交到網站原始碼。
 const CONFIG = {
   SHEET_ID: '在 Apps Script 專案裡填',
-  SHEET_NAME: '報名',
+  SHEET_NAME: '1218 報名',
   LIVE_NAME: 'AI 分身小教室',
-  LIVE_TITLE: 'AI 分身小教室｜開課三個月，AI 又變了哪些？',
-  LIVE_TIME_TEXT: '11/30（一）晚上 7:30',
-  LIVE_START: '20261130T193000',
-  LIVE_END: '20261130T210000',
+  LIVE_TITLE: 'AI 分身小教室｜AI 開始主動幫你做事？聊聊 Muse 與 Claude Duet',
+  LIVE_TIME_TEXT: '12/18（五）晚上 7:30',
+  LIVE_START: '20261218T193000',
+  LIVE_END: '20261218T203000',
   LIVE_URL: '在 Apps Script 專案裡填',
   SENDER_NAME: '林思翰 Hans',
 };
