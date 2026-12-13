@@ -1,13 +1,13 @@
 {
-  "date": "2026-11-28",
-  "scope": "使用者提供資料夾內 Q001 至 Q066 的全部 66 筆問答紀錄，逐筆讀取正文與後續補充。另保留原版 CLASS 存檔映射，不代表平台未提供的其他頁面。 另核對上課教室「全部單元」第 1–2 頁，2026-11-28 也看過第 3–7 頁，沒有新的提問或回覆，逐筆對照列於 classroomImports。",
+  "date": "2026-12-13",
+  "scope": "使用者提供資料夾內 Q001 至 Q066 的全部 66 筆問答紀錄，逐筆讀取正文與後續補充。另保留原版 CLASS 存檔映射，不代表平台未提供的其他頁面。 另核對上課教室「全部單元」第 1–2 頁，2026-11-28 也看過第 3–7 頁，沒有新的提問或回覆，逐筆對照列於 classroomImports。 2026-12-13 再核對上課教室「全部」7 頁，11/28 之後新增 6 串（第 1 頁），5 串已回覆並成題 qa-000081 至 qa-000085，1 串（CLASS-46）講師尚未回覆暫不成題。公開留言頁 11/12 之後沒有新留言。",
   "summary": {
     "sourceRecords": 66,
     "recordsWithQuestions": 61,
     "nonQuestionRecords": 5,
     "mappedSubquestions": 104,
-    "publishedQuestions": 80,
-    "addedQuestions": 45
+    "publishedQuestions": 85,
+    "addedQuestions": 50
   },
   "ranking": "首頁「新手最常卡住」依 09/12 第一筆跟課實作提問之後的不同留言串數排序，同數再看全部留言串數與最近提問日期，其餘題目依全部留言串數排序。只算原始紀錄，上課教室與公開留言的匯入紀錄，舊課堂存檔對照與後續補圖不另計，同一則留言拆成多題時各算一次。頁面不顯示人數，新增題目或來源後執行 npm run rank 重新統計。",
   "priorityQuestionIds": [
@@ -1301,7 +1301,7 @@
     }
   ],
   "classroomImports": {
-    "checkedAt": "2026-11-28",
+    "checkedAt": "2026-12-13",
     "sourceUrl": "https://sat.cool/classroom/201",
     "pagesReviewed": [
       1,
@@ -1309,12 +1309,94 @@
     ],
     "pagesShownInExport": 7,
     "summary": {
-      "threadsReviewed": 30,
-      "newQuestions": 16,
+      "threadsReviewed": 35,
+      "newQuestions": 21,
       "updatedQuestions": 11,
-      "screenshotRefsInExports": 22
+      "screenshotRefsInExports": 22,
+      "pendingReplies": 1
     },
     "records": [
+      {
+        "recordId": "CLASS-41",
+        "date": "2026-11-30",
+        "page": 1,
+        "lesson": "不分單元",
+        "replyDates": [
+          "2026-12-01"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000081",
+            "part": "Hermes 接 Higgsfield 與 Adobe Firefly 生成卡單"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-42",
+        "date": "2026-12-02",
+        "page": 1,
+        "lesson": "不分單元",
+        "replyDates": [
+          "2026-12-05"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000082",
+            "part": "購課後電子報何時寄達"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-43",
+        "date": "2026-12-03",
+        "page": 1,
+        "lesson": "不分單元",
+        "replyDates": [
+          "2026-12-04",
+          "2026-12-11"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000083",
+            "part": "11/30 學員專屬直播有沒有回放"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-44",
+        "date": "2026-12-07",
+        "page": 1,
+        "lesson": "開課三個月課程更新與 AI 新知識（11/30 學員專屬直播）",
+        "replyDates": [
+          "2026-12-11"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000084",
+            "part": "課程 LINE 群組怎麼加入"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-45",
+        "date": "2026-12-07",
+        "page": 1,
+        "lesson": "開課三個月課程更新與 AI 新知識（11/30 學員專屬直播）",
+        "replyDates": [
+          "2026-12-11"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000085",
+            "part": "機密資料是否要本機 AI 加本機知識庫，一般資料放雲端"
+          }
+        ]
+      },
       {
         "recordId": "CLASS-40",
         "date": "2026-11-27",
@@ -1804,7 +1886,20 @@
           }
         ]
       }
-    ]
+    ],
+    "pending": [
+      {
+        "recordId": "CLASS-46",
+        "date": "2026-12-13",
+        "page": 1,
+        "lesson": "CH 2-2｜AI 分身的離線知識庫建立",
+        "replyDates": [],
+        "screenshotRefs": 0,
+        "status": "講師尚未回覆，待回覆後成題（Obsidian 知識庫放本機或 NAS）",
+        "subquestions": []
+      }
+    ],
+    "pagesScanned": 7
   },
   "askCounts": {
     "qa-000051": {
@@ -1906,6 +2001,26 @@
     "qa-000024": {
       "total": 2,
       "afterOpen": 0
+    },
+    "qa-000084": {
+      "total": 1,
+      "afterOpen": 1
+    },
+    "qa-000085": {
+      "total": 1,
+      "afterOpen": 1
+    },
+    "qa-000083": {
+      "total": 1,
+      "afterOpen": 1
+    },
+    "qa-000082": {
+      "total": 1,
+      "afterOpen": 1
+    },
+    "qa-000081": {
+      "total": 1,
+      "afterOpen": 1
     },
     "qa-000076": {
       "total": 1,
@@ -2129,7 +2244,7 @@
     }
   },
   "publicImports": {
-    "checkedAt": "2026-11-28",
+    "checkedAt": "2026-12-13",
     "sourceUrl": "https://sat.cool/course/201/comment",
     "note": "公開課程留言中，Q001 至 Q066 之後新增的留言串。2026-11-28 再核對一次，11/12 之後只有一則與課程無關的廣告留言，不列入。",
     "records": [
