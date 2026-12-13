@@ -138,3 +138,31 @@ export function validateQuestions(entries, taxonomy, mode, today=todayTaipei()) 
 }
 export function visibleQuestions(entries,mode) { return entries.filter(q=>q.data.contentOrigin===(mode==='demo'?'demo':'real') && q.data.publication!=='draft'); }
 export function publishedQuestions(entries) { return entries.filter(q=>q.data.publication==='published').sort((a,b)=>Number(a.data.questionOrigin==='anticipated')-Number(b.data.questionOrigin==='anticipated')||(a.data.faqOrder??99999)-(b.data.faqOrder??99999)||b.data.updatedAt.localeCompare(a.data.updatedAt)||a.id.localeCompare(b.id)); }
+
+// 單元導覽：每個課程單元一頁，只放公開安全的範圍說明（在教什麼、學完會做什麼、要丟哪個講義檔名），
+// 不放逐字稿、講義內容或付費連結。檔名就是單元 ID（例如 ch02-03.md）。
+export const lessonSchema = z.object({
+  title: text(4,120), unitCode: z.string().regex(/^C\d-\d{1,2}$/,'單元代號需為 C 章-序，例如 C2-3'),
+  summary: text(15,200), outcomes: z.array(text(4,120)).min(2).max(6),
+  terms: z.array(text(1,40)).max(12).default([]),
+  handouts: z.array(z.object({file:text(1,120),note:text(1,160)}).strict()).max(4).default([]),
+  practice: text(1,200).optional(), update: text(1,400).optional(),
+  duration: z.string().regex(/^\d{2}:\d{2}$/,'影片長度格式為 mm:ss').optional(),
+  keywords: z.array(text(1,40)).max(12).default([]),
+  updatedAt: date
+}).strict();
+
+export function validateLessons(entries, taxonomy, mode) {
+  const fail=(id,msg)=>{throw new Error(`${id}: ${msg}`);};
+  const lessonIds=new Map(taxonomy.chapters.flatMap(c=>c.lessons.map(l=>[l.id,c.id])));
+  const seen=new Set();
+  for(const entry of entries){
+    if(!/^ch\d{2}-\d{2}$/.test(entry.id)) fail(entry.id,'單元導覽檔名需為 chXX-YY.md');
+    if(!lessonIds.has(entry.id)) fail(entry.id,'課綱裡沒有這個單元');
+    if(seen.has(entry.id)) fail(entry.id,'單元導覽重複'); seen.add(entry.id);
+    if(!entry.body?.trim()) fail(entry.id,'單元導覽需要正文');
+    if(/drive\.google\.com|docs\.google\.com/.test(entry.body+JSON.stringify(entry.data))) fail(entry.id,'單元導覽不可放講義雲端連結');
+  }
+  if(mode==='production') for(const id of lessonIds.keys()) if(!seen.has(id)) fail(id,'缺少單元導覽，正式建置要求 48 單元齊全');
+  return entries;
+}

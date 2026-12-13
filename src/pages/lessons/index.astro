@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {getLessons,getPublished,taxonomy,href,label} from '../../lib/content';
+const lessons=await getLessons();
+const published=await getPublished();
+const countFor=(id:string)=>published.filter(q=>q.data.lessonRefs.includes(id)).length;
+const chapters=taxonomy.chapters.filter(c=>c.lessons.length).map(c=>({...c,items:lessons.filter(l=>c.lessons.some(x=>x.id===l.id))}));
+const total=lessons.length;
+---
+<BaseLayout title="課程單元導覽" description={`知識衛星 AI 分身課程 ${total} 個單元各在教什麼，學完會做到什麼，要丟哪個講義檔案，以及同學在每個單元問過的問題。`}>
+  <nav class="breadcrumb" aria-label="所在位置"><a href={href('/')}>首頁</a><span aria-hidden="true">›</span><span>課程單元</span></nav>
+  <div class="page-heading"><p class="eyebrow">LESSON GUIDES</p><h1>課程單元導覽</h1><p class="lead">{total} 個單元，每一頁講這單元在教什麼，學完會做到什麼，要丟哪個講義檔案，下面接同學在這單元問過的問題。影片與講義在知識衛星上課教室，這裡不放課程內容本身。</p></div>
+  <p class="lesson-index-links"><a class="outline-button" href={href('/updates/')}>先看開課後的課程更新</a><a class="outline-button" href={href('/chapters/')}>改用章節找問題</a></p>
+  {chapters.map(c=><section class="lesson-chapter" id={c.id} aria-labelledby={`${c.id}-heading`}>
+    <h2 id={`${c.id}-heading`}><span class="chapter-num">{String(c.order).padStart(2,'0')}</span>{label('chapters',c.id)}</h2>
+    {c.description&&!label('chapters',c.id).includes(String(c.description))&&<p class="lesson-chapter-desc">{c.description}</p>}
+    <ol class="lesson-index-list">{c.items.map(l=><li><a href={href(`/lessons/${l.id}/`)}><span class="lesson-code">{l.data.unitCode}</span><span class="lesson-title">{l.data.title}</span><span class="lesson-meta">{l.data.duration&&<span>{l.data.duration}</span>}<span>{countFor(l.id)} 題</span></span></a></li>)}</ol>
+  </section>)}
+</BaseLayout>
+<style>
+  .lesson-index-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+  .lesson-chapter{margin:32px 0;scroll-margin-top:24px}
+  .lesson-chapter h2{display:flex;align-items:center;gap:12px;font-size:1.25rem;margin:0 0 6px}
+  .lesson-chapter .chapter-num{font-size:.94rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .lesson-chapter-desc{margin:0 0 12px;color:var(--muted);font-size:.94rem}
+  .lesson-index-list{list-style:none;margin:0;padding:0;border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:var(--surface)}
+  .lesson-index-list li+li{border-top:1px solid var(--hair)}
+  .lesson-index-list a{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;min-height:52px;padding:12px 18px;color:var(--ink)}
+  .lesson-index-list a:hover{background:var(--signal-wash);text-decoration:none}
+  .lesson-code{font-weight:650;color:var(--signal-ink);font-variant-numeric:tabular-nums}
+  .lesson-title{line-height:1.5}
+  .lesson-meta{display:flex;gap:14px;font-size:.81rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  @media(max-width:700px){.lesson-index-list a{grid-template-columns:52px 1fr;gap:8px 12px;padding:12px 14px}.lesson-meta{grid-column:2;gap:10px}}
+</style>

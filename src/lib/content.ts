@@ -1,12 +1,13 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import taxonomy from '../data/taxonomy.json';
 import {chapterLabel} from './chapter-label.mjs';
-import {validateQuestions,visibleQuestions,publishedQuestions} from './schema.mjs';
+import {validateQuestions,visibleQuestions,publishedQuestions,validateLessons} from './schema.mjs';
 import {withBase} from './paths.mjs';
 import {buildSimilarity} from './similar.mjs';
 import installStepsData from '../data/install-steps.json';
 export {taxonomy};
 export type Question=CollectionEntry<'questions'>;
+export type Lesson=CollectionEntry<'lessons'>;
 export const buildMode=process.env.BUILD_MODE || (import.meta.env.DEV?'demo':'production');
 export const href=(path:string)=>withBase(path,import.meta.env.BASE_URL);
 let memo: Promise<Question[]> | undefined;
@@ -44,4 +45,24 @@ export async function similarQuestions(q:Question,limit=8):Promise<Question[]> {
   const picked:Question[]=[];
   for(const entry of ranked){const item=byId.get(entry.id);if(item&&item.id!==q.id&&!picked.includes(item))picked.push(item);}
   return picked.slice(0,limit);
+}
+
+// 單元導覽：依課綱章節與小節順序排列。
+let lessonMemo: Promise<Lesson[]> | undefined;
+export function getLessons():Promise<Lesson[]> {
+  return lessonMemo ||= getCollection('lessons').then(entries=>{
+    validateLessons(entries,taxonomy,buildMode);
+    const order=new Map(taxonomy.chapters.flatMap(c=>c.lessons.map(l=>[l.id,c.order*100+l.order] as const)));
+    return [...entries].sort((a,b)=>(order.get(a.id)??9999)-(order.get(b.id)??9999)) as Lesson[];
+  });
+}
+export function lessonMeta(id:string) {
+  for(const chapter of taxonomy.chapters) {
+    const lesson=chapter.lessons.find(l=>l.id===id);
+    if(lesson) return {chapter,lesson,code:`${chapter.order}-${lesson.order}`};
+  }
+  return undefined;
+}
+export async function questionsForLesson(id:string):Promise<Question[]> {
+  return (await getPublished()).filter(q=>q.data.lessonRefs.includes(id));
 }

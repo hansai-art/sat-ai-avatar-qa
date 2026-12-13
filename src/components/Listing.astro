@@ -37,5 +37,5 @@ const activeMapChapter=mapChapters.reduce((best,current)=>current.questions.leng
     {questions.length?<div class="question-list">{(home?[]:showAll?questions:questions.slice((page-1)*12,page*12)).map(q=><QuestionCard question={q}/>)}</div>:<div class="empty-state"><h2>這裡還沒有整理好的問答</h2><a href={href('/questions/')}>查看全部問題</a></div>}
     {!home&&!showAll&&<Pagination page={page} total={totalPages} root={root}/>}
   </div>
-  {dynamic&&<div id="live-results" hidden aria-busy="false"><div id="result-list" class="question-list"></div><div id="search-message" class="empty-state" hidden></div><nav id="search-pagination" class="pagination" aria-label="搜尋結果分頁" hidden></nav></div>}
+  {dynamic&&<div id="live-results" hidden aria-busy="false"><div id="result-list" class="question-list"></div><div id="search-message" class="empty-state" hidden></div><section id="lesson-matches" class="lesson-matches" aria-labelledby="lesson-matches-heading" hidden><h3 id="lesson-matches-heading">這個主題在課程裡的單元</h3><div id="lesson-match-list" class="lesson-match-list"></div></section><nav id="search-pagination" class="pagination" aria-label="搜尋結果分頁" hidden></nav></div>}
 </section>

@@ -206,3 +206,15 @@ h3,.prose h3{font-size:17px;font-weight:600}
 }
 .search-mode .search-form{scroll-margin-top:16px}
 #feedback-help .related-questions{margin:16px 0}
+
+/* 搜尋結果上方的相關課程單元（單元導覽），跟問題列表分開 */
+.lesson-matches{margin:16px 0 0;padding:14px 16px;border:1px solid var(--hair);border-radius:12px;background:var(--surface)}
+.lesson-matches h3{font-size:14px;color:var(--muted);font-weight:650;margin:0 0 10px}
+.lesson-match-list{display:grid;gap:8px}
+.lesson-match{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;padding:10px 12px;border-radius:8px;background:var(--card);border:1px solid var(--hair);color:var(--ink)}
+.lesson-match:hover{border-color:var(--signal);text-decoration:none}
+.lesson-match-code{font-size:13px;font-weight:700;color:var(--signal-ink);font-variant-numeric:tabular-nums}
+.lesson-match strong{font-size:15px;line-height:1.5}
+.lesson-match-summary{grid-column:2;font-size:13px;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lesson-guide-link{margin-left:12px;font-size:14px;font-weight:500;white-space:nowrap}
+.lesson-guide-hint{color:var(--muted);font-size:13px}

@@ -1,0 +1,93 @@
+---
+import {render} from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuestionCard from '../../components/QuestionCard.astro';
+import {getLessons,getPublished,lessonMeta,questionsForLesson,href,label,type Lesson} from '../../lib/content';
+export async function getStaticPaths(){return (await getLessons()).map(lesson=>({params:{id:lesson.id},props:{lesson}}));}
+const lesson=Astro.props.lesson as Lesson,d=lesson.data;
+const meta=lessonMeta(lesson.id)!;
+const {Content}=await render(lesson);
+const all=await getLessons();
+const index=all.findIndex(item=>item.id===lesson.id);
+const previous=index>0?all[index-1]:undefined,next=index<all.length-1?all[index+1]:undefined;
+const questions=await questionsForLesson(lesson.id);
+// 示範模式沒有正式題庫，總對照表那一題不存在時不放連結。
+const fileGuide=(await getPublished()).some(q=>q.id==='qa-000076');
+const chapterTitle=label('chapters',meta.chapter.id);
+const description=`${d.summary} 單元 ${d.unitCode}，${chapterTitle}。`;
+---
+<BaseLayout title={`${d.unitCode} ${d.title}｜單元導覽`} description={description} activeChapter={meta.chapter.id}>
+  <nav class="breadcrumb" aria-label="所在位置"><a href={href('/')}>首頁</a><span aria-hidden="true">›</span><a href={href('/lessons/')}>課程單元</a><span aria-hidden="true">›</span><a href={href(`/chapters/${meta.chapter.id}/`)}>{chapterTitle}</a></nav>
+  <article class="lesson-guide">
+    <header class="page-heading">
+      <p class="eyebrow">單元導覽 · CH {meta.code}{d.duration&&<span class="lesson-duration">影片 {d.duration}</span>}</p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+    </header>
+    <section class="guide-block" aria-labelledby="outcomes-heading">
+      <h2 id="outcomes-heading">學完這一單元，你會做到</h2>
+      <ul class="outcome-list">{d.outcomes.map(item=><li>{item}</li>)}</ul>
+    </section>
+    {d.terms.length>0&&<section class="guide-block" aria-labelledby="terms-heading">
+      <h2 id="terms-heading">這單元會出現的名詞</h2>
+      <ul class="term-list">{d.terms.map(term=><li>{term}</li>)}</ul>
+    </section>}
+    <section class="guide-block" aria-labelledby="handout-heading">
+      <h2 id="handout-heading">要丟給 AI 的講義檔案</h2>
+      {d.handouts.length>0?<ul class="handout-list">{d.handouts.map(item=><li><code>{item.file}</code><span>{item.note}</span></li>)}</ul>
+        :<p class="guide-note">這一單元沒有另附檔案，用到的工具與指令都寫在影片和講義內文裡。</p>}
+      <p class="guide-note">講義是課程付費教材，登入知識衛星上課教室的「教材」分頁打開雲端講義，照單元編號找資料夾。{fileGuide?<>檔名對不起來先看<a href={href('/questions/qa-000076/')}>總對照表怎麼用</a>。</>:'檔名對不起來先看最上層的總對照表。'}</p>
+    </section>
+    {d.practice&&<section class="guide-block" aria-labelledby="practice-heading">
+      <h2 id="practice-heading">跟著做的第一步</h2>
+      <p>{d.practice}</p>
+    </section>}
+    {d.update&&<aside class="guide-update" aria-labelledby="update-heading">
+      <h2 id="update-heading">開課後的更新</h2>
+      <p>{d.update}</p>
+      <a href={href('/updates/')}>看全部課程更新 <span aria-hidden="true">›</span></a>
+    </aside>}
+    <div class="prose zh-prose guide-body"><Content/></div>
+    <section class="guide-block guide-questions" aria-labelledby="questions-heading">
+      <h2 id="questions-heading">同學在這一單元問過的問題<span class="section-caption">{questions.length} 題</span></h2>
+      {questions.length>0?<div class="question-list">{questions.map(q=><QuestionCard question={q} heading="h3" showChapter={false}/>)}</div>
+        :<p class="guide-note">還沒有同學在這一單元留言提問。卡住的話到<a href="https://sat.cool/course/201/comment" target="_blank" rel="noopener noreferrer">課程留言區</a>提問，老師回覆後會整理進來。</p>}
+    </section>
+    <nav class="guide-nav" aria-label="前後單元">
+      {previous?<a class="guide-nav-link" href={href(`/lessons/${previous.id}/`)}><span>上一單元</span><strong>{previous.data.unitCode} {previous.data.title}</strong></a>:<span></span>}
+      {next&&<a class="guide-nav-link guide-nav-next" href={href(`/lessons/${next.id}/`)}><span>下一單元</span><strong>{next.data.unitCode} {next.data.title}</strong></a>}
+    </nav>
+    <p class="guide-course-link"><a href="https://sat.cool/classroom/201" target="_blank" rel="noopener noreferrer">到上課教室看這一單元的影片 <span aria-hidden="true">↗</span></a></p>
+  </article>
+</BaseLayout>
+<style>
+  .lesson-guide{max-width:820px}
+  .lesson-duration{margin-left:12px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .guide-block{margin:28px 0}
+  .guide-block h2{font-size:1.15rem;margin:0 0 12px}
+  .guide-block h2 .section-caption{font-size:.875rem;font-weight:400;color:var(--muted);margin-left:12px}
+  .outcome-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .outcome-list li{position:relative;padding:12px 16px 12px 42px;background:var(--surface);border:1px solid var(--hair);border-radius:10px;line-height:1.7}
+  .outcome-list li::before{content:'✓';position:absolute;left:16px;top:12px;color:var(--signal);font-weight:700}
+  .term-list{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .term-list li{padding:6px 12px;border:1px solid var(--hair);border-radius:999px;background:var(--surface);font-size:.94rem}
+  .handout-list{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:8px}
+  .handout-list li{display:grid;gap:4px;padding:12px 16px;background:var(--surface);border:1px solid var(--hair);border-radius:10px}
+  .handout-list code{font-size:.94rem;overflow-wrap:anywhere;background:transparent;padding:0;color:var(--ink);font-weight:650}
+  .handout-list span{font-size:.94rem;color:var(--muted)}
+  .guide-note{font-size:.94rem;color:var(--muted);margin:0}
+  .guide-update{margin:28px 0;padding:18px 20px;border-left:4px solid var(--signal);background:var(--signal-wash);border-radius:0 10px 10px 0}
+  .guide-update h2{font-size:1rem;margin:0 0 8px;color:var(--signal-ink)}
+  .guide-update p{margin:0 0 8px;line-height:1.8}
+  .guide-update a{font-size:.94rem;font-weight:600}
+  .guide-body{max-width:none}
+  .guide-questions{padding-top:24px;border-top:1px solid var(--hair)}
+  .guide-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:32px 0 8px}
+  .guide-nav-link{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--hair);border-radius:10px;background:var(--surface);color:var(--ink)}
+  .guide-nav-link:hover{border-color:var(--signal);text-decoration:none}
+  .guide-nav-link span{font-size:.81rem;color:var(--muted)}
+  .guide-nav-link strong{font-size:.94rem;line-height:1.5}
+  .guide-nav-next{text-align:right}
+  .guide-course-link{margin:16px 0 0;font-size:.94rem}
+  @media(max-width:700px){.guide-nav{grid-template-columns:1fr}.guide-nav-next{text-align:left}}
+</style>

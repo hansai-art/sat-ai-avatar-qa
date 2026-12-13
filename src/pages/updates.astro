@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {href,getPublished} from '../lib/content';
+const fileGuide=(await getPublished()).some(q=>q.id==='qa-000076');
+const updatedAt='2026-12-13';
+const timeline=[
+  {date:'2026-11-06',text:'48 個單元全數上架，課程進入問答與定期直播階段。'},
+  {date:'2026-11-27',text:'雲端講義重新整理，資料夾改用「單元編號-完整課名」，每個單元要丟哪個檔案看最上層的總對照表。'},
+  {date:'2026-11-30',text:'第一場學員專屬直播「AI 分身小教室」：開課三個月課程更新與 AI 新知識，回放在上課教室單元列表最下面。'},
+  {date:'2026-12-18',text:'第二場學員專屬直播，主題是 Muse 與 Claude Duet，報名與資訊固定看 sat.aieo.tw/live。'},
+];
+const cloud=[
+  ['讀寫你的知識庫','連 Google Drive 讀寫，直接改 Google 文件，試算表，簡報','接上 Google Drive，在 Library 直接看檔案'],
+  ['Skill 技能','Skills','Codex 有 Skills，商務版也有'],
+  ['記得你是誰','記憶跨一般對話與雲端任務','記憶，Codex 也記得你的偏好'],
+  ['用手機交辦','Dispatch：手機下指令，電腦執行','手機 App 啟動和審核 Codex 工作'],
+  ['關機也能跑','雲端任務闔上筆電照跑','ChatGPT Work 跑在雲端，排程照跑'],
+  ['操作電腦和瀏覽器','Computer use 與 Claude in Chrome','Codex 的 computer use（Mac）'],
+];
+const versions=[
+  ['v0.19','2026-07-20','課程錄影用的版本，影片畫面以這版為準。'],
+  ['v0.20 Herald','2026-08-03','即時語音對話可以插話打斷，代理人之間互相溝通。'],
+  ['v0.21 Pantheon','2026-08-31','桌面版有 Bot 模式，多個分身組成團隊群聊分工。'],
+  ['v0.22 Threshold','2026-10-13','第一次打開用免費模型陪你設定，不用先準備 API Key，Windows 可從微軟商店安裝，設定選單重新分類。'],
+  ['v0.23 Hearth','2026-11-05','桌面版可在瀏覽器分頁打開，群組聊天自動分派，付費工具可設花費上限。11/27 已出到 v0.23.5。'],
+];
+---
+<BaseLayout title="開課後的課程更新" description="知識衛星 AI 分身課程 2026-11 之後的調整：沒有一定要地端直接用雲端，知識庫可以放 Google Drive，講義檔名重整，Hermes 版本差異，以及學員入口。">
+  <nav class="breadcrumb" aria-label="所在位置"><a href={href('/')}>首頁</a><span aria-hidden="true">›</span><span>課程更新</span></nav>
+  <div class="page-heading"><p class="eyebrow">COURSE UPDATES · 更新於 {updatedAt}</p><h1>開課後的課程更新</h1><p class="lead">影片錄的是 2026 年夏天的做法，開課三個月後有幾件事已經改變。看影片前先讀這一頁，跟影片講的不一樣時以這裡為準，工具的最新功能再查官方說明。</p></div>
+  <div class="prose zh-prose updates-copy">
+    <h2>一，最大的調整：沒有一定要地端，直接用雲端就好</h2>
+    <p>開課時的架構是 CH 8-2 講的雲端地端混合，Hermes 和知識庫都裝在自己電腦，只有模型走雲端。開課三個月後看下來，大部分同學訂閱雲端 AI 就夠用，卡關的多半是把 Hermes 裝進電腦這一步，開課後的提問有四分之一卡在安裝與登入。</p>
+    <p>現在的建議是直接用 ChatGPT，Claude 或 Gemini 這類雲端服務跑課程的方法。課程本來就不推任何一個 AI，Hermes 只是示範用的那台車，學開車不是學 Toyota，知識庫是 md 檔，Skill 是開放格式，換到哪個 AI 都讀得懂，CH 1-9 的可攜架構講的就是這件事。</p>
+    <p>只有四種情況才需要 Hermes 或地端：公司規定資料不能上雲或要完全離線，想自由換任何模型（含自己電腦跑的開源模型），有一台 24 小時開著的電腦想用 Telegram 隨時交辦，喜歡自己掌控也願意自己更新與排錯。已經在用雲端就不必換回 Hermes，模型在雲端跑一般電腦就夠，只有要在自己電腦跑模型才需要好顯卡。</p>
+    <p>本機模型跟雲端頂級模型還有一段差距，老師的判斷是大概還要兩三年才會真正好用。知識庫照課程架構建好，等本機模型成熟，要換的只有中間模型那一格。</p>
+
+    <h2>二，知識庫可以直接放 Google Drive</h2>
+    <p>Google Drive 從 2026 年 10 月起可以直接預覽 md 檔，標題，表格，連結都排好，Google 文件也能直接開啟與編輯 .md，存回去還是 md。以前 md 要用 Obsidian 才好讀，現在放 Drive 人和 AI 都讀得到。搬上雲端後分類語意完全不變，只是讀寫的地方換了：</p>
+    <table>
+      <thead><tr><th>本機：Hermes 加 Obsidian</th><th>雲端：Google Drive</th></tr></thead>
+      <tbody>
+        <tr><td>AGENTS.md 入口</td><td>Google 文件「00｜知識庫入口」</td></tr>
+        <tr><td>CLAUDE.md，GEMINI.md 指路牌</td><td>專案，Gem 或 Skill 裡的一段入口指令</td></tr>
+        <tr><td>A1 每日紀錄，A2 收件匣</td><td>A｜近期紀錄與待整理</td></tr>
+        <tr><td>B1 策略入口，B2 起各條主線</td><td>B｜目標與進行中工作</td></tr>
+        <tr><td>C 長期知識，SOP，原始來源</td><td>C｜長期知識與來源</td></tr>
+        <tr><td>D 身份，偏好記憶，範本</td><td>D｜AI 協作規則與範本</td></tr>
+        <tr><td>筆記之間的雙向連結</td><td>點得開的 Drive 文件連結</td></tr>
+      </tbody>
+    </table>
+    <p>講義 CH 2-2 的「3-雲端版」，以及每個 Skill 的雲端版，就是為這條路線準備的。</p>
+
+    <h2>三，講義檔名在 11/27 重整過，跟影片裡看到的不一樣</h2>
+    <p>雲端講義的資料夾改成「單元編號-完整課名」，最上層有一份總對照表，寫每個單元要丟哪個檔案。一個 Skill 有三個檔案：1-貼上版是純文字，2-安裝版是同一份打包成 .skill，3-雲端版是同一份加一段存到 Google 文件的說明。三份內容相同，丟哪一個都可以，不確定就丟 1-貼上版。唯一例外是 CH 2-2，1-完整版與 2-精簡版是兩套不同流程，跟著影片做就用 1-完整版。</p>
+    <p>影片裡看到的舊檔名怎麼對到新檔名，以及每個單元要丟哪一份，{fileGuide?<>看<a href={href('/questions/qa-000076/')}>這一題</a>，或</>:'可以'}直接開每個<a href={href('/lessons/')}>單元導覽</a>頁，講義檔名寫在「要丟給 AI 的講義檔案」那一段。</p>
+
+    <h2>四，Hermes 版本跟影片不同</h2>
+    <p>Hermes 這幾個月更新很頻繁，設定選單整個重新分類過，所以畫面跟影片對不起來是正常的。回報安裝或介面問題時先說你的版本，找選項時直接在設定視窗最上面的搜尋框打英文原名最快。</p>
+    <table>
+      <thead><tr><th>版本</th><th>日期</th><th>跟課程有關的變化</th></tr></thead>
+      <tbody>{versions.map(([v,date,note])=><tr><td>{v}</td><td>{date}</td><td>{note}</td></tr>)}</tbody>
+    </table>
+    <p>日期與內容以 Hermes 官方 GitHub 的版本說明為準。</p>
+
+    <h2>五，課程裡用 Hermes 做的事，現在雲端都做得到</h2>
+    <table>
+      <thead><tr><th>課程裡用 Hermes 做的事</th><th>Claude</th><th>ChatGPT</th></tr></thead>
+      <tbody>{cloud.map(([task,claude,chatgpt])=><tr><td>{task}</td><td>{claude}</td><td>{chatgpt}</td></tr>)}</tbody>
+    </table>
+    <p>依 2026 年 11 月底的官方說明整理，功能依方案逐步開放，用之前再看一次當期的官方頁面。</p>
+
+    <h2>六，學員入口</h2>
+    <ul>
+      <li>課程問答庫就是這個網站，依老師的課堂回覆整理，新問題先搜有沒有同類題。</li>
+      <li>學員專屬直播「AI 分身小教室」報名頁固定是 <a href={href('/live/')}>sat.aieo.tw/live</a>，每場網址不變只換內容，回放在上課教室單元列表最下面。</li>
+      <li>課程 LINE 群組 2026 年 11 月換過新連結，連結與密碼只在上課教室的「公告」分頁。</li>
+      <li>講義在上課教室的「教材」分頁，需要登入，問答庫不放講義內容與連結。</li>
+    </ul>
+
+    <h2>時間軸</h2>
+    <ul class="updates-timeline">{timeline.map(item=><li><time datetime={item.date}>{item.date}</time><span>{item.text}</span></li>)}</ul>
+  </div>
+</BaseLayout>
+<style>
+  .updates-copy{max-width:820px}
+  .updates-copy table{font-size:.94rem}
+  .updates-timeline{list-style:none;padding:0;margin:0}
+  .updates-timeline li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair)}
+  .updates-timeline time{color:var(--muted);font-variant-numeric:tabular-nums}
+  @media(max-width:700px){.updates-timeline li{grid-template-columns:1fr}}
+</style>

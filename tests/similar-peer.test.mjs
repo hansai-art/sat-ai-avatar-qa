@@ -92,7 +92,8 @@ test('卡片回答只接受安全的 Markdown，站內連結加上 base path', a
   const html = await renderPeerMarkdown('先看 **設定**，再傳 `/start`。\n\n1. 第一步\n2. 第二步\n\n見[批准配對](/questions/qa-000055/)與[官方說明](https://example.org/docs)。');
   assert.match(html, /<strong>設定<\/strong>/);
   assert.match(html, /<ol>/);
-  assert.match(html, /href="\/questions\/qa-000055\/"/);
+  const base = (process.env.BASE_PATH || '/').replace(/\/?$/, '/');
+  assert.ok(html.includes(`href="${base}questions/qa-000055/"`), `站內連結應加上 base path ${base}：${html}`);
   assert.match(html, /target="_blank" rel="noopener noreferrer"/);
   for (const bad of ['<script>alert(1)</script>', '![圖](./a.png)', '## 標題', '[連結](javascript:alert(1))', '[連結](http://example.org)'])
     await assert.rejects(renderPeerMarkdown(bad));
