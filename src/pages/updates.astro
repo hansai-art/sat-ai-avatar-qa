@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import {href} from '../lib/content';
+import {href,getPublished} from '../lib/content';
+const fileGuide=(await getPublished()).some(q=>q.id==='qa-000076');
 const updatedAt='2026-12-13';
 const timeline=[
   {date:'2026-11-06',text:'48 個單元全數上架，課程進入問答與定期直播階段。'},
@@ -52,7 +53,7 @@ const versions=[
 
     <h2>三，講義檔名在 11/27 重整過，跟影片裡看到的不一樣</h2>
     <p>雲端講義的資料夾改成「單元編號-完整課名」，最上層有一份總對照表，寫每個單元要丟哪個檔案。一個 Skill 有三個檔案：1-貼上版是純文字，2-安裝版是同一份打包成 .skill，3-雲端版是同一份加一段存到 Google 文件的說明。三份內容相同，丟哪一個都可以，不確定就丟 1-貼上版。唯一例外是 CH 2-2，1-完整版與 2-精簡版是兩套不同流程，跟著影片做就用 1-完整版。</p>
-    <p>影片裡看到的舊檔名怎麼對到新檔名，以及每個單元要丟哪一份，看<a href={href('/questions/qa-000076/')}>這一題</a>，或直接開每個<a href={href('/lessons/')}>單元導覽</a>頁，講義檔名寫在「要丟給 AI 的講義檔案」那一段。</p>
+    <p>影片裡看到的舊檔名怎麼對到新檔名，以及每個單元要丟哪一份，{fileGuide?<>看<a href={href('/questions/qa-000076/')}>這一題</a>，或</>:'可以'}直接開每個<a href={href('/lessons/')}>單元導覽</a>頁，講義檔名寫在「要丟給 AI 的講義檔案」那一段。</p>
 
     <h2>四，Hermes 版本跟影片不同</h2>
     <p>Hermes 這幾個月更新很頻繁，設定選單整個重新分類過，所以畫面跟影片對不起來是正常的。回報安裝或介面問題時先說你的版本，找選項時直接在設定視窗最上面的搜尋框打英文原名最快。</p>

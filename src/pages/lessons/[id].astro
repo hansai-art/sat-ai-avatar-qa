@@ -2,7 +2,7 @@
 import {render} from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import QuestionCard from '../../components/QuestionCard.astro';
-import {getLessons,lessonMeta,questionsForLesson,href,label,type Lesson} from '../../lib/content';
+import {getLessons,getPublished,lessonMeta,questionsForLesson,href,label,type Lesson} from '../../lib/content';
 export async function getStaticPaths(){return (await getLessons()).map(lesson=>({params:{id:lesson.id},props:{lesson}}));}
 const lesson=Astro.props.lesson as Lesson,d=lesson.data;
 const meta=lessonMeta(lesson.id)!;
@@ -11,6 +11,8 @@ const all=await getLessons();
 const index=all.findIndex(item=>item.id===lesson.id);
 const previous=index>0?all[index-1]:undefined,next=index<all.length-1?all[index+1]:undefined;
 const questions=await questionsForLesson(lesson.id);
+// 示範模式沒有正式題庫，總對照表那一題不存在時不放連結。
+const fileGuide=(await getPublished()).some(q=>q.id==='qa-000076');
 const chapterTitle=label('chapters',meta.chapter.id);
 const description=`${d.summary} 單元 ${d.unitCode}，${chapterTitle}。`;
 ---
@@ -34,7 +36,7 @@ const description=`${d.summary} 單元 ${d.unitCode}，${chapterTitle}。`;
       <h2 id="handout-heading">要丟給 AI 的講義檔案</h2>
       {d.handouts.length>0?<ul class="handout-list">{d.handouts.map(item=><li><code>{item.file}</code><span>{item.note}</span></li>)}</ul>
         :<p class="guide-note">這一單元沒有另附檔案，用到的工具與指令都寫在影片和講義內文裡。</p>}
-      <p class="guide-note">講義是課程付費教材，登入知識衛星上課教室的「教材」分頁打開雲端講義，照單元編號找資料夾。檔名對不起來先看<a href={href('/questions/qa-000076/')}>總對照表怎麼用</a>。</p>
+      <p class="guide-note">講義是課程付費教材，登入知識衛星上課教室的「教材」分頁打開雲端講義，照單元編號找資料夾。{fileGuide?<>檔名對不起來先看<a href={href('/questions/qa-000076/')}>總對照表怎麼用</a>。</>:'檔名對不起來先看最上層的總對照表。'}</p>
     </section>
     {d.practice&&<section class="guide-block" aria-labelledby="practice-heading">
       <h2 id="practice-heading">跟著做的第一步</h2>
