@@ -1,4 +1,5 @@
 ---
+import {href} from '../lib/content';
 const recaps = [
   {date: '9/10', title: '讓 AI 接著做：課程筆記與知識庫', url: 'https://www.techhanlin.tw/sat-ai-avatar-live-910/'},
   {date: '9/3', title: '三個 AI 工作流程案例', url: 'https://www.techhanlin.tw/sat-ai-avatar-live-903/'},
@@ -7,6 +8,7 @@ const recaps = [
 ];
 ---
 <section class="course-resources" aria-label="課程資源" data-pagefind-ignore>
+  <div class="course-guides"><a href={href('/lessons/')}>48 個單元導覽 <span aria-hidden="true">›</span></a><a href={href('/updates/')}>開課後的課程更新 <span aria-hidden="true">›</span></a></div>
   <div class="course-group">
     <a class="group-link" href="https://line.me/ti/g2/EOfIhxII8G5QX0b6ZM6IMOHGm0GkZmDbafceEQ">加入課程專屬 LINE 群組 <span aria-hidden="true">↗</span></a>
     <p>學員可以在群組提問。加入密碼請查看<a href="https://sat.cool/classroom/201">課程公告</a>。</p>
@@ -31,7 +33,10 @@ const recaps = [
     font-size: 14px;
   }
 
-  .course-group { padding-bottom: 10px; }
+  .course-guides { display: grid; gap: 0; border-bottom: 1px solid var(--hair-soft); }
+  .course-guides a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-weight: 650; }
+
+  .course-group { padding: 10px 0; }
 
   .group-link {
     display: inline-flex;

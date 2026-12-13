@@ -14,6 +14,22 @@ const staticResults=document.querySelector<HTMLElement>('#static-results')!;
 const live=document.querySelector<HTMLElement>('#live-results')!;
 const list=document.querySelector<HTMLElement>('#result-list')!;
 const message=document.querySelector<HTMLElement>('#search-message')!;
+// 單元導覽的補充結果：跟問題列表分開，用同一套口語比對從 lessons-catalog.json 找最相關的單元。
+const lessonBox=document.querySelector<HTMLElement>('#lesson-matches'),lessonList=document.querySelector<HTMLElement>('#lesson-match-list');
+let lessonCatalogPromise:Promise<any[]>|undefined;
+function lessonCatalog(){return lessonCatalogPromise ||= fetch(withBase('/lessons-catalog.json',base)).then(r=>{if(!r.ok)throw new Error('lessons');return r.json();}).catch(error=>{lessonCatalogPromise=undefined;throw error;});}
+function safeLessonUrl(value:string){const url=new URL(value,location.origin);if(url.origin!==location.origin||!url.pathname.startsWith(withBase('/lessons/',base)))throw new Error('不合法的單元網址');return url.pathname;}
+function hideLessonMatches(){if(lessonBox){lessonBox.hidden=true;}lessonList?.replaceChildren();}
+async function renderLessonMatches(query:string,ticket:number){
+  if(!lessonBox||!lessonList)return;
+  if(!query){hideLessonMatches();return;}
+  try{
+    const docs=await lessonCatalog();if(ticket!==sequence)return;
+    const ranked=rankColloquial(query,docs).slice(0,3);
+    lessonList.replaceChildren(...ranked.map(({doc}:any)=>{const link=element('a','','lesson-match');link.href=safeLessonUrl(doc.url);link.append(element('span',doc.unitCode,'lesson-match-code'),element('strong',doc.title),element('span',doc.summary,'lesson-match-summary'));return link;}));
+    lessonBox.hidden=!ranked.length;
+  }catch{hideLessonMatches();}
+}
 const count=document.querySelector<HTMLElement>('#result-count')!;
 const pagination=document.querySelector<HTMLElement>('#search-pagination')!;
 const notice=document.querySelector<HTMLElement>('#search-notice')!;
@@ -101,7 +117,7 @@ async function run(mode:'push'|'replace'='replace',force=false) {
   updateUrl(mode);
   if(isHome&&resultsSection.hidden){list.replaceChildren();live.setAttribute('aria-busy','false');restoreReadingPosition();return;}
   if(!force&&!hasActiveSearch()){
-    staticResults.hidden=false;live.hidden=true;message.hidden=true;pagination.hidden=true;
+    staticResults.hidden=false;live.hidden=true;message.hidden=true;pagination.hidden=true;hideLessonMatches();
     list.replaceChildren();syncFilters();restoreReadingPosition();return;
   }
   staticResults.hidden=true;live.hidden=false;message.hidden=true;pagination.hidden=true;list.replaceChildren();
@@ -151,7 +167,7 @@ async function run(mode:'push'|'replace'='replace',force=false) {
     const details=await Promise.all(response.results.slice((state.page-1)*PAGE_SIZE,state.page*PAGE_SIZE).map((r:any)=>r.data()));
     if(ticket!==sequence)return;
     count.textContent=`找到 ${total} 個問題`;live.setAttribute('aria-busy','false');
-    list.replaceChildren(...details.map(resultCard));syncFilters();restoreReadingPosition();
+    list.replaceChildren(...details.map(resultCard));syncFilters();restoreReadingPosition();void renderLessonMatches(state.q,ticket);
     if(scrollAfterSearch){scrollAfterSearch=false;form.scrollIntoView({block:'start',behavior:'instant'});}
     if(!total){
       message.hidden=false;
