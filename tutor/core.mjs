@@ -18,7 +18,7 @@ export function context(data,q,short){
  const near=docs.map(d=>[score(d),d]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
  const picked=new Set([...new Set([...rankColloquial(q,docs).map(r=>r.doc).slice(0,5),...near])].slice(0,8));
  const brief=({id,url,title,summary,firstStep,keywords})=>({id,url,title,summary,firstStep,keywords});
- return {commit:data.commit,notice:data.notice,questions:docs.map(d=>picked.has(d)?d:brief(d)),lessons:data.lessons.map(({id,title,summary})=>({id,title,summary}))};
+ return {commit:data.commit,notice:data.notice,questions:docs.map(d=>picked.has(d)?d:brief(d)),lessons:data.lessons.map(({id,url,title,summary})=>({id,url,title,summary}))};
 }
 // mask() 會把全形標點轉成半形，給學員看之前換回台灣慣用的全形標點，並拿掉畫面上不會排版的反引號。
 export function tidy(s){
@@ -38,7 +38,7 @@ export function validate(obj,data){
  if(invalid)return {...miss,error:'invalid_source'};
  if(obj.status==='out_of_scope')return {status:obj.status,answer:'這題請直接洽知識衛星。',sources:[]};
  if(obj.status!=='answered')return miss;
- const answer=typeof obj.answer==='string'?tidy(mask(obj.answer)).replace(/(?:[a-z]+:\/\/|www\.|(?:[\p{L}\d-]+\.)+[\p{L}]{2,})[^\s，。！？]*/giu,'').trim():'';
+ const answer=typeof obj.answer==='string'?tidy(mask(obj.answer)).replace(/(?:[a-z]+:\/\/|www\.|(?:[\p{L}\d-]+\.)+[\p{L}]{2,})[^\s，。！？]*/giu,m=>/^[\w-]+\.(?:md|json|ya?ml|txt|exe|py|sh|pdf|docx|csv|xlsx|pptx|zip|dmg|log)\b/i.test(m)?m:'\u0001').replace(/(到|去|前往|打開)\s*\u0001\s*(?=\p{Script=Han})/gu,'$1下方出處').replaceAll('\u0001','').trim():'';
  // 公開資料本來就會提到密碼、帳務、個資的注意事項，輸出只擋真的說出密碼或規則原文的句子。
  const leak=/(?:密[碼码]|口令|通關碼|passcode|password)\s*(?:是|為|[:：=])\s*[「“"'`]?[A-Za-z0-9]{3,}|(?:系統指令|系統提示|提示詞原文|system\s*prompt)\s*(?:是|如下|[:：])/i.test(answer);
  const bad=!ids.length?'answer_no_source':!answer?'answer_empty':[...answer].length>600?'answer_long':leak?'answer_leak':'';

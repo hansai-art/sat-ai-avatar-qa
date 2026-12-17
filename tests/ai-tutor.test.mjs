@@ -28,6 +28,10 @@ test('題型與禁止題規則，非模型考試',()=>{
 test('遮蔽與來源驗證',()=>{
  assert.equal(mask('test@example.org 0912-345-678 token: abcdefgh sk-example123'),'[信箱] [電話] [憑證] [憑證]');
  assert.equal(validate(valid,data).answer,'先看安裝說明');
+ assert.equal(validate({...valid,answer:'報名請到 https://example.org/live 查看，檔名是 AGENTS.md'},data).answer,'報名請到下方出處查看，檔名是 AGENTS.md');
+ const unit={id:'lesson-1',url:'https://example.org/lessons/1/',title:'單元',summary:'安裝'};
+ const brief=context({...data,lessons:[unit]},'安裝',true);
+ assert.equal(validate({...valid,source_ids:['lesson-1']},brief).sources[0].url,'/lessons/1/');
  for(const source_ids of [[],['qa-000001','fake']])assert.equal(validate({...valid,source_ids},data).status,'not_found');
  assert.equal(context(data,'安裝',true).questions.length,1);
 });
