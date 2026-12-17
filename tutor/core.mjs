@@ -18,7 +18,8 @@ export function context(data,q,short){
 // mask() 會把全形標點轉成半形，給學員看之前換回台灣慣用的全形標點，並拿掉畫面上不會排版的反引號。
 export function tidy(s){
  const cjk='[\\p{Script=Han}（）「」：，。]';
- let out=s.replaceAll('`','');
+ // 模型偶爾把換行寫成字面的 \\n，只還原後面接步驟或中文的，避免動到 Windows 路徑。
+ let out=s.replaceAll('`','').replace(/(?:\\n)+(?=\s*(?:\d+[.、]|[-•]|\p{Script=Han}))/gu,'\n');
  if(!/\p{Script=Han}/u.test(out))return out;
  for(const [half,full] of [[',','，'],[';','，'],[':','：'],['\\?','？'],['!','！']])
   out=out.replace(new RegExp(`(?<=${cjk})\\s*${half}\\s*|\\s*${half}\\s*(?=${cjk})`,'gu'),full);

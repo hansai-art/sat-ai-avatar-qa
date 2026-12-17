@@ -39,7 +39,7 @@ test('章節具名，教材在手機選單，停止記錄閱讀章節',async({pa
  await page.goto('./');await expect(page.locator('#continue-learning')).toHaveCount(0);await expect(page.locator('.quick-help')).toHaveCount(0);
  await expect(page.getByText('你卡在哪一步？',{exact:true})).toHaveCount(0);
  await expect(page.getByText('找到問題，點開就有解法。',{exact:true})).toHaveCount(0);
- await page.locator('.mobile-menu summary').click();await expect(page.getByRole('navigation',{name:'手機主選單'}).getByRole('link',{name:'回到課程'})).toHaveAttribute('href','https://sat.cool/classroom/201');await expect(page.getByRole('navigation',{name:'手機主選單'}).getByRole('link',{name:'使用說明'})).toBeVisible();
+ await page.locator('.mobile-menu summary').click();await expect(page.getByRole('navigation',{name:'手機主選單'}).getByRole('link',{name:'回到課程'})).toHaveAttribute('href','https://sat.cool/classroom/201');await expect(page.getByRole('navigation',{name:'手機主選單'}).getByRole('link',{name:'講師與課程'})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await expect(page.getByRole('navigation',{name:'手機主選單'}).getByRole('link',{name:'教材與範例'})).toHaveAttribute('href',/questions\/qa-000015\/$/);
  await page.locator('.mobile-menu summary').click();await page.reload();expect(await page.evaluate(()=>localStorage.getItem('qa-last-chapter'))).toBeNull();

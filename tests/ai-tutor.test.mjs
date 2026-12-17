@@ -41,6 +41,8 @@ test('標點換回全形，英文與時間格式不動',()=>{
  assert.equal(tidy('先別關掉;這行不代表當掉,請等 30 分鐘。看到 `PS>` 就好?'),'先別關掉，這行不代表當掉，請等 30 分鐘。看到 PS> 就好？');
  assert.equal(tidy('直播在 19:30 開始, 輸入 hermes --version'),'直播在 19:30 開始，輸入 hermes --version');
  assert.equal(tidy('Open the app, then wait; done.'),'Open the app, then wait; done.');
+ assert.equal(tidy('分三級處理。\\n\\n1. 先標記\\n2. 再上傳'),'分三級處理。\n1. 先標記\n2. 再上傳');
+ assert.equal(tidy('打開 C:\\new 資料夾'),'打開 C:\\new 資料夾');
 });
 test('演練：本機錯誤憑證，模擬服務連續 401，退回搜尋',async()=>{
  const {post,db}=setup();let calls=0;
