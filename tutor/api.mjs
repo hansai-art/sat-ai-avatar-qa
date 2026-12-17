@@ -51,7 +51,10 @@ export async function handle({request,env},feedback=false,send=fetch){
    return fallback('rate',429);
   }
   const usage={tokens:0,cost:0,known:0};
-  const out=deny?validate({status:'out_of_scope',source_ids:[]},data):await generate({...env,MODEL:model,EN:b.lang==='en'},data,q,usage,send);
+  // 直播或公告後常常很多人同時問。一分鐘超過 8 題就先用精簡資料，避免撞到 OpenAI 每分鐘用量上限。
+  const recent=await sql('SELECT count(*) AS n FROM asks WHERE created_at>?',now-60000).first();
+  const short=recent.n>8||(test&&request.headers.get('X-Tutor-Short')==='1');
+  const out=deny?validate({status:'out_of_scope',source_ids:[]},data):await generate({...env,MODEL:model,EN:b.lang==='en',SHORT_CONTEXT:short?'true':env.SHORT_CONTEXT},data,q,usage,send);
   const error=out.error||usage.error||null;
   const writes=[sql('UPDATE asks SET status=?,source_ids=?,latency_ms=?,tokens=?,cost_usd=?,reserved=?,error_code=? WHERE id=?',
    out.status,JSON.stringify(out.sources.map(s=>s.id)),Date.now()-now,usage.tokens,usage.cost,

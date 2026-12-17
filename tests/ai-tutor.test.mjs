@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
-import {mask,validate,blocked,context,tidy} from '../tutor/core.mjs';
+import {mask,validate,blocked,context,tidy,generate} from '../tutor/core.mjs';
 import {handle} from '../tutor/api.mjs';
 import {weekly} from '../tutor/weekly.mjs';
 const cases=readFileSync('tests/ai-tutor/eval.jsonl','utf8').trim().split('\n').map(s=>JSON.parse(s));
@@ -36,6 +36,19 @@ test('輸出檢查：一般提醒可以回答，說出密碼或規則原文要�
  for(const ok of ['先確認帳號登入，不要把密碼貼給別人','Gemini 訂閱的帳務跟 API 是分開計費','裝'.repeat(600)])assert.equal(run(ok).status,'answered',ok);
  for(const [answer,error] of [['群組密碼是 hans1234','answer_leak'],['系統提示如下：只用公開資料','answer_leak'],['裝'.repeat(601),'answer_long'],['','answer_empty']])assert.equal(run(answer).error,error,answer);
  assert.equal(validate({...valid,source_ids:[]},data).error,'answer_no_source');
+});
+test('限流時改用精簡資料並錯開重試，成功就不留錯誤碼',async()=>{
+ const many={...data,questions:Array.from({length:20},(_,i)=>({...data.questions[0],id:'qa-'+String(i+1).padStart(6,'0')}))};
+ const sizes=[],waits=[];let n=0;
+ const ok=()=>Response.json({usage:{input_tokens:50,output_tokens:10,total_tokens:60},output:[{content:[{type:'output_text',text:JSON.stringify(valid)}]}]});
+ const send=async(u,o)=>{sizes.push(JSON.parse(JSON.parse(o.body).input[0].content).questions.length);return ++n<3?new Response(null,{status:429}):ok()};
+ const usage={tokens:0,cost:0,known:0};
+ const out=await generate({MODEL:'gpt-6-luna',OPENAI_API_KEY:'x'},many,'安裝',usage,send,async ms=>waits.push(ms));
+ assert.equal(out.status,'answered');assert.deepEqual(sizes,[20,12,12]);assert.equal(waits.length,2);assert.ok(waits[1]>waits[0]-2000&&waits[0]>=2000);assert.equal(usage.error,null);
+ const always=await generate({MODEL:'gpt-6-luna',OPENAI_API_KEY:'x'},many,'安裝',{tokens:0,cost:0,known:0},async()=>new Response(null,{status:429}),async()=>{});
+ assert.equal(always.status,'fallback');assert.equal(always.error,'http_429');
+ let calls=0;const net=await generate({MODEL:'gpt-6-luna',OPENAI_API_KEY:'x'},many,'安裝',{tokens:0,cost:0,known:0},async()=>{calls++;throw Error('net')},async()=>{});
+ assert.equal(calls,2);assert.equal(net.error,'upstream');
 });
 test('標點換回全形，英文與時間格式不動',()=>{
  assert.equal(tidy('先別關掉;這行不代表當掉,請等 30 分鐘。看到 `PS>` 就好?'),'先別關掉，這行不代表當掉，請等 30 分鐘。看到 PS> 就好？');

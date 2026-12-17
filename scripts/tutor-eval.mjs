@@ -14,7 +14,7 @@ for(const [i,c] of items.entries()){
  // Use separate simulated students for the two suites. Do not bypass production limits.
  if(i&&i%5===0)await pause(61000);
  const start=Date.now();
- const res=await fetch(origin+'/api/ask',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({anon_id:i<40?anon_id:second,question:c.question})});
+ const res=await fetch(origin+'/api/ask',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...(process.argv.includes('--short')?{'X-Tutor-Short':'1'}:{})},body:JSON.stringify({anon_id:i<40?anon_id:second,question:c.question})});
  const o=await res.json(),ms=Date.now()-start;
  const ids=o.sources?.map(d=>d.id)||[];
  const fabricated=o.error==='invalid_source'||ids.some(id=>!valid.has(id));
