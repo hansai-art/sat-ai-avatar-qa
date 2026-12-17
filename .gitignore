@@ -9,3 +9,7 @@ playwright-report/
 test-results/
 *.log
 .DS_Store
+
+.dev.vars*
+.wrangler/
+.tutor-private/

@@ -21,6 +21,8 @@ for(const name of ['tesseract-core-lstm.wasm.js','tesseract-core-simd-lstm.wasm.
 for(const lang of ['eng','chi_tra'])copyFileSync(`node_modules/@tesseract.js-data/${lang}/4.0.0_best_int/${lang}.traineddata.gz`,`dist/ocr/${lang}.traineddata.gz`);
 const info=JSON.parse(readFileSync('dist/build-info.json','utf8'));
 if(mode==='production') {
+  const knowledge=JSON.parse(readFileSync('dist/qa-export.json','utf8'));
+  writeFileSync('dist/tutor-context.json',JSON.stringify({...knowledge,commit:process.env.CF_PAGES_COMMIT_SHA||process.env.GITHUB_SHA||info.commit}));
   // Preserve previously shared demo links without mixing fixtures into real FAQs.
   const replacements=[4,19,1,2,3,1,16,15,16,22,3,6,7,18,15];
   writeFileSync('dist/_redirects',replacements.map((target,i)=>`/questions/qa-${900001+i}/ /questions/qa-${String(target).padStart(6,'0')}/ 301`).join('\n')+'\n/types/how-to/ /types/concept/ 301\n');

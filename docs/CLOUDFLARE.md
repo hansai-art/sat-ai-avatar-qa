@@ -5,7 +5,7 @@
 > 2026-09-20：sathans 正式站使用 BUILD_MODE=production，SITE_URL=https://sathans.pages.dev。已接 GitHub main 自動部署，新增問題不必再調整 Cloudflare。下方 demo 步驟為初次架構預覽用途。
 
 
-部署目標：GitHub 管理程式與問答，Cloudflare Pages 提供公開網站。使用免費 pages.dev 網址、純靜態輸出，不啟用 Workers Functions、D1、R2、AI API 或付費方案。
+部署目標：GitHub 管理程式與問答，Cloudflare Pages 提供公開網站。文章保持靜態輸出。AI 助教另用 Pages Functions、D1 和排程 Worker，模型按量收費。
 
 ## 2026-09-18 指定網址遷移
 
@@ -21,7 +21,7 @@
 - 原 repository：https://github.com/hansai-art/sat-ai-avatar-qa
 - 新舊皆連同一 repository；只有新站 main 更新會自動發布，舊站保留已部署的轉址。新站 production／preview SITE_URL 使用新網址。不要再建立另一個專案。
 - 歷史部署與驗收證據：[ACCEPTANCE.md](ACCEPTANCE.md)，不改寫當時網址。
-- 無 Functions 或資料庫，不新增付費方案。
+- [助教設定、停用和驗收](ai-tutor/README.md)，預覽和正式資料分離。
 
 ## 接手與部署設定
 

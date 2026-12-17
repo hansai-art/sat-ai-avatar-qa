@@ -1,4 +1,5 @@
 ---
+import Tutor from '../../components/Tutor.astro';
 import {render} from 'astro:content';
 import {faqKey,courseKey} from '../../lib/faq.mjs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -109,7 +110,7 @@ const chapterTotal=(await getQuestions()).filter(x=>x.data.publication==='publis
       {bottomList.length>0&&<SimilarQuestions class="similar-bottom" questions={bottomList} headingId="similar-bottom-heading" chapterId={chapterId} chapterTitle={chapterTitle} chapterTotal={chapterTotal}/>}
       {installStep&&<aside class="install-step-ref" aria-label="安裝流程位置" data-pagefind-ignore><p><strong>安裝流程第 {installStep.number} 步，共 {installSteps.length} 步</strong><span>{installStep.title}</span></p><a href={href(`/install/#${installStep.id}`)}>看前後步驟與其他常見卡關 <span aria-hidden="true">›</span></a></aside>}
       {lessons.length>0&&<section class="lesson-reference" aria-label="回課程對照" data-pagefind-ignore><h2>回課程對照</h2><ul>{lessons.map(l=><li><a href={href(`/lessons/${l.id}/`)}>{l.id.replace(/ch0?/,'').replace('-0','-')} · {l.title}<span class="lesson-guide-hint"> 單元導覽 ›</span></a></li>)}</ul><a href="https://sat.cool/classroom/201" target="_blank" rel="noopener noreferrer">開啟上課教室，選上方單元 ↗</a></section>}
-      <AnswerFeedback question={q}/>
+      <AnswerFeedback question={q}/><Tutor/>
       <details class="sources" id="source-records" data-pagefind-ignore><summary>來源與核對紀錄</summary><div class="source-content">
         <p>提問來源：{d.questionOrigin==='asked'?'學員提問（已匿名）':'延伸問題，尚未收到學員提問'}{thread&&' · 學員提問與講師回覆依課程討論原文保留，只拿掉姓名與稱呼'}</p>
         {peers.length>0&&<p>其他同學也遇到：依 {peers.flatMap(peer=>peer.records).join('、')} 留言紀錄整理，提問內容由整理者轉述，回答不是講師原話。</p>}

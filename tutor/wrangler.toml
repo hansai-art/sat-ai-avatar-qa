@@ -1,0 +1,10 @@
+name = "sat-tutor-reports"
+main = "weekly.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+[triggers]
+crons = ["0 0 * * *"]
+[[d1_databases]]
+binding = "DB"
+database_name = "sat-tutor"
+database_id = "REPLACE_WITH_D1_ID"

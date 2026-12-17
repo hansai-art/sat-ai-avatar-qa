@@ -27,9 +27,9 @@
 | 測試 | Node 內建測試＋Playwright 瀏覽器測試 | 有風險的純邏輯與真實搜尋流程 |
 | 部署 | Cloudflare Pages Git integration | 建置成功後發布同一份 dist；GitHub Pages 保留備用 |
 
-不加入 React、資料庫、會員系統、向量搜尋、獨立 API server 或任務佇列。Markdown 資料夾就是 V1 的內容資料庫，Pagefind 產物是衍生搜尋索引，不是第二份可編輯正本。
+不加入 React、會員系統、向量搜尋、獨立 API server 或任務佇列。Markdown 資料夾就是 V1 的內容資料庫，Pagefind 產物是衍生搜尋索引，不是第二份可編輯正本。
 
-第一版的網站互動不呼叫 AI。AI 僅在編輯流程外協助整理檔案。
+只在學生送出助教問題時呼叫 Responses API，D1 保存遮蔽紀錄。詳見 [AI 助教](ai-tutor/README.md)。
 
 ### 1.2 資料流與分支
 
@@ -278,7 +278,7 @@ Astro config：
 
 唯一 helper withBase(path) 處理站內路徑，應保證只加一次 base、拒絕站內路徑中的 ..、不改動安全外部 HTTPS URL。主題、課程與影片外連另走 external URL 驗證，不混用此函式。
 
-本專案 Cloudflare Pages 使用純靜態輸出，不執行 Astro 伺服器路由。每一個可直接開啟的問題網址必須有對應 index.html，不用把所有 404 導向首頁掩蓋缺頁。
+本專案 Cloudflare Pages 文章使用靜態輸出，另有 /api/ask 和 /api/feedback Functions，不執行 Astro 伺服器路由。每一個可直接開啟的問題網址必須有對應 index.html，不用把所有 404 導向首頁掩蓋缺頁。
 
 ## 5. 畫面規格
 
@@ -448,7 +448,7 @@ URL 參數：
 - 圖片路徑只能位於該題圖片資料夾，不能用 .. 越界讀取其他檔案。正常 Markdown 相對路徑先解析成絕對檔案路徑，再核對最終位置，不只對字串做禁字判斷。
 - 動態 UI 的標題、分類、摘要用 textContent／框架 escaping。搜尋片段只允許由 renderer 建立 mark 與文字節點，不把 raw metadata／使用者 q 直接插入 innerHTML。
 - 外部新分頁連結加 noopener noreferrer；非必要不強制另開新分頁。
-- 不在前端放 GitHub token、AI API key 或其他秘密。Pages 建置後不需要 runtime secret。
+- 不在前端放 GitHub token、AI API key 或其他秘密。助教的 OPENAI_API_KEY 只設在 Functions runtime。
 - CI 的部署權限只給 deploy job；Pull Request job 只有讀取內容所需權限。
 - 首頁可說明查詢在瀏覽器執行；不得宣稱「完全沒有任何紀錄」，因託管服務仍可能有正常存取紀錄。
 

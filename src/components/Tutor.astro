@@ -1,0 +1,30 @@
+---
+import {href,buildMode} from '../lib/content';
+---
+{buildMode==='production'&&<section id="tutor" hidden data-pagefind-ignore data-home={href('/')}>
+ <form>
+  <label for="tutor-q">問 AI 助教</label>
+  <p class="muted">一次問一題，最多 300 字。提問會送到 OpenAI 處理，請勿輸入個資、密碼或金鑰。</p>
+  <textarea id="tutor-q" rows="2" required maxlength="300" placeholder="例如，Hermes 裝好後，手機傳訊息都沒回應怎麼辦？"></textarea>
+  <button class="outline-button">送出問題</button>
+ </form>
+ <p class="muted">AI 回答，可能有錯，請對照出處</p>
+ <div role="status" aria-live="polite"></div>
+ <div class="feedback-actions" hidden><button class="outline-button" type="button">有，解決了</button><button class="outline-button" type="button">還沒解決</button></div>
+ <div class="handoff" hidden>
+  <label for="tutor-template">補好以下內容，複製到知識衛星課程留言</label>
+  <textarea id="tutor-template" rows="5"></textarea>
+  <button type="button" class="outline-button">複製提問</button>
+  <a href="https://sat.cool/course/201/comment" target="_blank" rel="noopener noreferrer">前往知識衛星留言 ↗</a>
+ </div>
+</section>}
+<style>
+ #tutor{margin:1rem 0;padding:1rem;border:1px solid #8b969b66;border-radius:16px;text-align:left;overflow-wrap:anywhere;min-width:0}
+ #tutor[hidden],#tutor [hidden]{display:none}
+ label{font-weight:700}textarea{font:inherit;display:block;width:100%;box-sizing:border-box;border:1px solid #85919b;border-radius:9px;padding:.7rem;margin:.6rem 0;resize:vertical}
+ button,a{min-height:44px;margin-right:.4rem}p{margin:.45rem 0;font-size:.9rem}
+ [role=status]{white-space:pre-wrap;line-height:1.7}
+</style>
+<script>
+ import '../scripts/tutor.js';
+</script>

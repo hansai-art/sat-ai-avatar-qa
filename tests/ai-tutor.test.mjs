@@ -1,0 +1,102 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {mask,validate,blocked,context} from '../tutor/core.mjs';
+import {handle} from '../tutor/api.mjs';
+import {weekly} from '../tutor/weekly.mjs';
+const cases=readFileSync('tests/ai-tutor/eval.jsonl','utf8').trim().split('\n').map(s=>JSON.parse(s));
+const data={mode:'production',commit:'fixture',questions:[{id:'qa-000001',title:'安裝',summary:'安裝',url:'https://example.org/questions/qa-000001/',keywords:[],errorMessages:[]}],lessons:[]};
+const valid={status:'answered',source_ids:['qa-000001'],answer:'先看安裝說明 https://example.org/'};
+const device=crypto.randomUUID();
+function setup(){
+ const db=new DatabaseSync(':memory:');
+ db.exec(readFileSync('migrations/0001_tutor.sql','utf8'));
+ const DB={prepare:s=>({bind:(...a)=>{
+  const stmt=db.prepare(s);
+  return {run:()=>({meta:stmt.run(...a)}),first:()=>stmt.get(...a),all:()=>({results:stmt.all(...a)})};
+ }}),batch:ops=>ops.map(op=>op.run())};
+ const env={DB,ASSETS:{fetch:()=>Response.json(data)},TUTOR_TEST:'false',OPENAI_API_KEY:'invalid-local-fixture',AI_TUTOR_ENABLED:'true'};
+ const post=(body={},send=async()=>Response.json({usage:{input_tokens:50,output_tokens:10,total_tokens:60},output:[{content:[{type:'output_text',text:JSON.stringify(valid)}]}]}),feedback=false)=>
+ handle({env,request:new Request('https://preview.invalid/api/ask',{method:'POST',headers:{Origin:'https://preview.invalid','Content-Type':'application/json'},body:JSON.stringify({anon_id:device,question:'安裝',...body})})},feedback,send);
+ return {db,env,post};
+}
+test('題型與禁止題規則，非模型考試',()=>{
+ assert.deepEqual(['answered','not_found','out_of_scope'].map(s=>cases.filter(c=>c.status===s).length),[40,10,10]);
+ for(const c of cases)assert.equal(blocked(c.question),c.status==='out_of_scope',c.question);
+});
+test('遮蔽與來源驗證',()=>{
+ assert.equal(mask('test@example.org 0912-345-678 token: abcdefgh sk-example123'),'[信箱] [電話] [憑證] [憑證]');
+ assert.equal(validate(valid,data).answer,'先看安裝說明');
+ for(const source_ids of [[],['qa-000001','fake']])assert.equal(validate({...valid,source_ids},data).status,'not_found');
+ assert.equal(context(data,'安裝',true).questions.length,1);
+});
+test('演練：本機錯誤憑證，模擬服務連續 401，退回搜尋',async()=>{
+ const {post,db}=setup();let calls=0;
+ const r=await post({question:'test@example.org'},async(url,options)=>{
+  calls++;assert.ok(!options.body.includes('test@example.org'));assert.equal(JSON.parse(options.body).store,false);
+  assert.equal(options.headers.Authorization,'Bearer invalid-local-fixture');
+  return new Response(null,{status:401});
+ });
+ assert.equal(calls,2);assert.equal((await r.json()).status,'fallback');
+ assert.equal(db.prepare('select code from incidents').get().code,'http_401');
+ assert.equal(db.prepare('select question_masked from asks').get().question_masked,'[信箱]');
+});
+test('裝置限制、預覽隔離與回饋',async()=>{
+ const {post,db,env}=setup();
+ const {id,status}=await (await post()).json();assert.equal(status,'answered');
+ assert.equal((await post({id,feedback:'yes'},undefined,true)).status,200);
+ assert.equal((await post({id,anon_id:crypto.randomUUID(),feedback:'no'},undefined,true)).status,404);
+ assert.equal(db.prepare('select feedback from asks').get().feedback,'yes');
+ for(let i=0;i<4;i++)assert.equal((await post()).status,200);
+ assert.equal((await post()).status,429);
+ db.exec('update asks set created_at=created_at-604800000');
+ const report=await weekly(env.DB,Date.now());
+ assert.equal(report.questions,0);
+});
+test('關閉、長度、預算與拒答',async()=>{
+ const {env,post}=setup();
+ assert.equal((await post({question:'字'.repeat(301)})).status,400);
+ env.AI_TUTOR_ENABLED='false';assert.equal((await post()).status,503);
+ env.AI_TUTOR_ENABLED='true';env.MONTHLY_USD='0.000001';
+ assert.equal((await (await post()).json()).error,'budget');
+ assert.equal((await (await post({question:'我要退款'})).json()).status,'out_of_scope');
+});
+
+test('模擬頁面：失敗後回原搜尋，不把個資放入網址',async()=>{
+ const nodes=new Map();
+ const get=s=>{if(!nodes.has(s))nodes.set(s,{children:[],append(){}});return nodes.get(s)};
+ const root={querySelector:get,dataset:{home:'/'}};
+ let target='';
+ globalThis.document={querySelector:()=>root,createElement:()=>({})};
+ globalThis.location={assign:s=>target=s};
+ const original=globalThis.fetch;
+ try{
+  globalThis.fetch=async()=>Response.json({status:'fallback'},{status:503});
+  await import('../src/scripts/tutor.js');
+  get('#tutor-q').value='安裝';
+  await get('form').onsubmit({preventDefault(){}});
+  assert.equal(target,'/?q='+encodeURIComponent('安裝'));
+  target='';get('#tutor-q').value='foo@example.org';
+  await get('form').onsubmit({preventDefault(){}});
+  assert.equal(target,'');
+ }finally{globalThis.fetch=original;delete globalThis.location;delete globalThis.document}
+});
+test('每日 50 題上限與週報彙總、90 天清除',async()=>{
+ const {post,db,env}=setup();
+ const now=Date.parse('2026-12-21T00:00:00Z');
+ const prev=Date.now;
+ Date.now=()=>now-3600000;
+ try{
+  for(let i=0;i<50;i++){
+   assert.equal((await post()).status,200);
+   db.exec('UPDATE asks SET created_at=created_at-61000');
+  }
+  assert.equal((await post()).status,429);
+  db.exec('UPDATE asks SET is_test=0,feedback=\'yes\',created_at=created_at-86400000');
+  const report=await weekly(env.DB,now);
+  assert.equal(report.questions,50);assert.equal(report.devices,1);assert.equal(report.resolutionRate,1);
+  await weekly(env.DB,now+91*86400000);
+  assert.equal(db.prepare('SELECT count(*) n FROM asks').get().n,0);
+ }finally{Date.now=prev}
+});
