@@ -4,8 +4,8 @@
 
 ## 預覽設定
 
-1. sathans 的隔離預覽需 BUILD_MODE=production，使用公開資料。確認 /tutor-context.json 的 commit、85 題及 48 單元。此檔由 qa-export.json 直接產生。不要在不可信分支共用預覽金鑰。
-2. 建立專用 D1，執行 migrations/0001_tutor.sql，Pages 綁定 DB。預覽和正式使用不同資料庫。Hans 在 Cloudflare 設 OPENAI_API_KEY secret，不要貼到 repo。設 AI_TUTOR_ENABLED=true、TUTOR_TEST=true、MODEL=gpt-6-luna、MONTHLY_USD=20、RELEASE_ID=R001。重新部署並核對。非 sat.aieo.tw 強制測試。團隊只能用預覽，正式開放才設 TUTOR_TEST=false。
+1. sathans 的 feature/ai-tutor 由建置腳本指定 BUILD_MODE=production，使用公開資料。確認 /tutor-context.json 的 commit、85 題及 48 單元。此檔由 qa-export.json 直接產生。不要在不可信分支共用預覽金鑰。
+2. 預覽已建立 sat-tutor-preview 並綁定 DB。正式環境另建立專用 D1，執行 migrations/0001_tutor.sql，Pages 綁定 DB。預覽和正式使用不同資料庫。Hans 在 Cloudflare 設 OPENAI_API_KEY secret，不要貼到 repo。設 AI_TUTOR_ENABLED=true、TUTOR_TEST=true、MODEL=gpt-6-luna、MONTHLY_USD=20、RELEASE_ID=R001。重新部署並核對。非 sat.aieo.tw 強制測試。團隊只能用預覽，正式開放才設 TUTOR_TEST=false。
 3. 緊急停用在 D1 執行 UPDATE switches SET enabled=0 WHERE name='tutor'，讀回 enabled 後試問確認 fallback。長期停用設 AI_TUTOR_ENABLED=false 並重新部署。恢復前重考、記錄核准，再把 enabled 改回 1。
 4. 排程 Worker 用 tutor/wrangler.toml，部署前用實際 D1 ID 替換占位符，確認與 Pages 綁定同一庫。每天台北 08:00 清除 90 天提問及滿三年報告、事件和版本，週一產生上週一至週日報告，其餘日期補漏，週別唯一。首次啟用先檢查資料範圍。無公開查詢端點。
 5. 在受控環境執行 wrangler d1 execute sat-tutor --remote --json --command "SELECT report FROM reports ORDER BY week DESC LIMIT 1" | node scripts/tutor-report.mjs > .tutor-private/week.html（先建立本機排除目錄）。列印摘要，展開可讀完整缺題。解決率分母是有回饋者，轉介只計點擊，非留言送達。老師回信後以題目 id 人工補 replied_day（台北 YYYY-MM-DD）。Hans 審閱並自行寄出，留存客戶決定。每週將未解決的錯答去識別化，加到額外回歸題庫，維持基準 60 題不變。
