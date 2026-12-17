@@ -1,12 +1,14 @@
 ---
+import CourseProfile from '../components/CourseProfile.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Listing from '../components/Listing.astro';
-import {getPublished,taxonomy} from '../lib/content';
+import {getPublished,taxonomy,buildMode} from '../lib/content';
 const questions=await getPublished();
 ---
 <BaseLayout title="搜尋與全部問題" shareTitle="AI 分身課程問答資料庫" searchFirst>
   <Listing questions={questions} title="AI 分身課程問答資料庫" root="/" dynamic showAll home/>
   <div id="search-config" data-root="/" data-base={import.meta.env.BASE_URL} data-taxonomy={JSON.stringify(taxonomy)} data-total={questions.length}></div>
   <p class="search-help">找不到答案？<a href="https://sat.cool/course/201/comment">回課程留言提問 ↗</a>，請附上錯誤訊息與操作步驟。</p>
+  {buildMode==='production'&&<CourseProfile/>}
 </BaseLayout>
 <script>import '../scripts/search';</script>

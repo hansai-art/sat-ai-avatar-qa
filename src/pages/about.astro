@@ -1,10 +1,11 @@
 ---
+import CourseProfile from '../components/CourseProfile.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {buildMode,href} from '../lib/content';
 import {getInstallSteps} from '../lib/install-steps';
 const installSteps=await getInstallSteps();
 ---
-<BaseLayout title="使用與更新說明"><div class="page-heading"><p class="eyebrow">ABOUT THIS LIBRARY</p><h1>讓解答可以再被找到</h1><p class="lead">整理知識衛星 AI 分身課程的常見問題，提供可分享、可查找的答案。</p></div><div class="prose about-copy">
+<BaseLayout title="講師與課程｜使用與更新說明">{buildMode==='production'&&<CourseProfile/>}<div class="page-heading"><p class="eyebrow">ABOUT THIS LIBRARY</p><h1>讓解答可以再被找到</h1><p class="lead">整理知識衛星 AI 分身課程的常見問題，提供可分享、可查找的答案。</p></div><div class="prose about-copy">
 {buildMode==='demo'&&<aside class="notice warning"><strong>目前是網站架構預覽</strong><p>題目、答案與媒體範例皆為版型測試。正式問答、圖片與影片由 Hans 提供後，再經整理發布。</p></aside>}
 <h2>怎麼找答案</h2><p>直接在搜尋框輸入你卡住的地方，或貼上錯誤訊息。不知道怎麼描述，就從首頁的「依章節瀏覽」找你正在上的那一章，或看新手最常卡住的 10 題。</p>
 <h2>答案頁怎麼看</h2><p>每一題跟知識衛星討論區一樣分成兩塊：上面灰色色塊是同學當時的提問，裡面的白色卡片是老師在課程裡的原始回覆。分隔線下方的「延伸補充」是整理者依課程內容與官方文件補充的步驟，不是老師的原話，想看更細的做法再往下讀。</p>
@@ -13,7 +14,7 @@ const installSteps=await getInstallSteps();
 <h2>只有截圖，沒有錯誤文字</h2><p>按搜尋框右邊的截圖按鈕選一張畫面，網站會讀出圖上的文字，找到問答庫收錄過的錯誤訊息就直接幫你帶進搜尋。圖片只在你的瀏覽器處理，不會上傳，也不會通知老師。第一次使用要下載辨識資料，大約等 30 秒，之後幾秒就好。</p><h2>深色模式</h2><p>網站預設白底，右上角的「深色」按鈕可以切換，下次打開會記住你的選擇。</p>
 <h2>答案有適用條件</h2><p>每題的「來源與核對紀錄」保留內容更新時間、編輯核對日期與資料來源，點開即可查看。工具版本改變時，舊做法可能不再適用；看到「待更新」提醒，先確認題目提到的版本與前提。</p>
 <h2>圖片與影片</h2><p>圖片保留操作重點，移除學員姓名、帳號和金鑰等私人資訊。影片提供外部連結與內容說明，觀看權限仍依原平台設定。</p>
-<h2>公開閱讀與查詢</h2><p>問答公開閱讀，不需要登入。站內搜尋在瀏覽器執行，不會呼叫 AI 產生新答案。託管服務仍可能保留一般存取紀錄。</p>
+<h2>公開閱讀與查詢</h2><p>問答公開閱讀，不需要登入。站內搜尋在瀏覽器執行，不會呼叫 AI 產生新答案。使用「問 AI 助教」時，系統會將遮蔽後的問題交給 OpenAI，提問紀錄保留 90 天。請勿填寫個人資料、密碼或金鑰。託管服務仍可能保留一般存取紀錄。</p>
 <h2>回報問題</h2><p>如果答案過期，或沒有找到相同情況，請到<a href="https://sat.cool/course/201/comment">課程留言區</a>提供問題網址、工具版本與完整錯誤文字。截圖請先遮蔽個人資料與金鑰。</p>
 <h2>內容使用</h2><p>公開閱讀不代表問答與圖片可任意轉載。引用請註明來源；教材及第三方素材依各自權利與授權使用。</p>
 </div></BaseLayout>

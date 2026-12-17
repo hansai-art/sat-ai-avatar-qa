@@ -44,14 +44,14 @@ export async function handle({request,env},feedback=false,send=fetch){
    (SELECT count(*) FROM asks WHERE anon_id=? AND created_at>?)<5 AND
    (SELECT count(*) FROM asks WHERE anon_id=? AND created_at>=?)<50 AND
    (SELECT coalesce(sum(cost_usd+reserved),0) FROM asks WHERE created_at>=?)+?<=?`,
-   id,now,b.anon_id,q,model,(env.RELEASE_ID||'R001')+'@'+data.commit,test,reserve,b.anon_id,now-60000,b.anon_id,midnight,month,reserve,cap).run();
+   id,now,b.anon_id,q,model,(env.RELEASE_ID||'R002')+'@'+data.commit,test,reserve,b.anon_id,now-60000,b.anon_id,midnight,month,reserve,cap).run();
   if(!result.meta.changes){
    const used=await sql('SELECT coalesce(sum(cost_usd+reserved),0) AS total FROM asks WHERE created_at>=?',month).first();
    if(used.total+reserve>cap){await event('budget').run();return fallback('budget')}
    return fallback('rate',429);
   }
   const usage={tokens:0,cost:0,known:0};
-  const out=deny?validate({status:'out_of_scope',source_ids:[]},data):await generate({...env,MODEL:model},data,q,usage,send);
+  const out=deny?validate({status:'out_of_scope',source_ids:[]},data):await generate({...env,MODEL:model,EN:b.lang==='en'},data,q,usage,send);
   const error=out.error||usage.error||null;
   const writes=[sql('UPDATE asks SET status=?,source_ids=?,latency_ms=?,tokens=?,cost_usd=?,reserved=?,error_code=? WHERE id=?',
    out.status,JSON.stringify(out.sources.map(s=>s.id)),Date.now()-now,usage.tokens,usage.cost,

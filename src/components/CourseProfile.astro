@@ -1,0 +1,26 @@
+---
+import {Image} from 'astro:assets';
+import portrait from '../assets/brand/hans-portrait.jpg';
+interface Props {en?:boolean}
+const {en=false}=Astro.props;
+---
+<section id="course" data-pagefind-ignore>
+ <Image src={portrait} alt="Hans Lin" width={240} format="webp"/>
+ <div>
+ <small>{en?'YOUR INSTRUCTOR':'關於講師'}</small>
+ <h2>{en?'Hans Lin':'林思翰 Hans Lin'}</h2>
+ <p>{en?'Hans is an AI and brand animation director with over 14 years in advertising and motion design. He has taught more than 10,000 students and led training for NVIDIA, Adobe and ASUS. His work has received Golden Pin and iF Design awards.':'AI 品牌動畫導演、科技翰林院主理人，累積超過 14 年廣告動態設計經驗，曾為 NVIDIA、Adobe、ASUS 等企業授課，學員超過 1 萬人。作品曾獲金點設計獎與德國 iF 設計獎。'}</p>
+ <a href="https://www.techhanlin.tw/">{en?'Hans’s articles (Chinese)':'科技翰林院'} ↗</a>
+ <a href="https://www.linkedin.com/in/hansaiart/">LinkedIn ↗</a>
+ <h3>{en?'AI Avatar · Build an automated team that works for you':'AI 分身｜打造替你工作的高效自動化團隊'}</h3>
+ <p>{en?'Start by connecting Hermes to your phone. Then give your assistant a knowledge base and teach it your working methods with Skills. Apply the workflow to a client proposal, a content calendar or a public tender, and learn how to check the result before delivery. The course is taught in Mandarin.':'從手機操作 Hermes 開始，把工作筆記整理成知識庫，再用 Skill 教 AI 依照你的習慣做事。課程以客戶開發、社群內容和政府標案為例，帶你練習交代任務、核對資料與驗收成果。'}</p>
+ <a href="https://sat.cool/course/201">{en?'Course overview':'課程介紹與報名'} ↗</a>
+ <a href="https://sat.cool/classroom/201">{en?'Enter classroom':'進入上課教室'} ↗</a>
+ </div>
+</section>
+<style>
+ section{display:grid;grid-template-columns:clamp(80px,15vw,160px) 1fr;gap:clamp(16px,3vw,36px);border-top:1px solid #8798ac50;margin:2rem auto;padding:2rem 0;max-width:960px;line-height:1.7;scroll-margin-top:100px}
+ img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:50%}
+ h2,h3{line-height:1.35;margin:.35em 0}h3{margin-top:1.5em}p{margin:.6em 0}a{display:inline-block;margin-right:1rem;text-decoration:underline;text-underline-offset:4px}small{font-weight:700;letter-spacing:.1em}
+ @media(max-width:540px){section{display:block}img{width:84px;margin-bottom:1rem}}
+</style>

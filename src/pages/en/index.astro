@@ -1,0 +1,83 @@
+---
+import {href,getPublished,getLessons} from '../../lib/content';
+import Tutor from '../../components/Tutor.astro';
+import CourseProfile from '../../components/CourseProfile.astro';
+import catalog from '../../data/tutor-en.json';
+import units from '../../data/lessons-en.json';
+const bank:Record<string,string[]>=catalog;
+const names:Record<string,string>=units;
+const questions=(await getPublished()).filter(q=>bank[q.id]);
+const lessons=(await getLessons()).filter(l=>names[l.id]).sort((a,b)=>a.id.localeCompare(b.id));
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AI Avatar · Course Q&amp;A with Hans Lin</title>
+<meta name="description" content="Search answers about Hermes, Telegram, knowledge bases and practical AI workflows. Explore the course and meet instructor Hans Lin."/>
+<link rel="alternate" hreflang="zh-Hant" href={href('/')}/>
+</head>
+<body>
+<header><nav><a href={href('/en/')} class="logo">AI Avatar <span>/ Q&amp;A</span></a><a id="zh" href={href('/')} lang="zh-Hant">繁體中文</a></nav>
+<nav class="links"><a href="#questions">Questions</a><a href="#lessons">Lessons</a><a href="#course">About Hans &amp; the course</a></nav></header>
+<main>
+<p class="tag">HANS LIN &nbsp; / &nbsp; COURSE LIBRARY</p>
+<h1>What are you working on?</h1>
+<form id="filter"><label for="find">Search {questions.length} answers and {lessons.length} lessons</label>
+<div><input id="find" name="q" type="search" placeholder="Try Telegram, tokens or installation"/><button>Search</button></div></form>
+<p id="matches" role="status"></p>
+<Tutor en/>
+<section id="questions"><h2>Course questions</h2>
+<p>English summaries link to the original Chinese answers, screenshots and instructor replies.</p>
+{questions.map(q=><details id={q.id} data-entry><summary>{bank[q.id][0]}</summary><p>{bank[q.id][1]}</p>
+<a href={href('/questions/'+q.id+'/')} hreflang="zh-Hant">Read the original in Chinese ↗</a></details>)}</section>
+<section id="lessons"><h2>Lesson guide</h2><p>Open the Chinese lesson notes or explore related answers in English.</p>
+{lessons.map(l=><details id={l.id} data-entry><summary>{l.id.toUpperCase()} · {names[l.id]}</summary>
+{questions.filter(q=>q.data.lessonRefs.includes(l.id)).map(q=><p><a href={'#'+q.id}>{bank[q.id][0]}</a></p>)}
+<a href={href('/lessons/'+l.id+'/')} hreflang="zh-Hant">Lesson notes (Chinese) ↗</a></details>)}</section>
+<CourseProfile en/>
+</main><footer><a href="#find">Back to search ↑</a> · <a href="https://sat.cool/course/201/comment">Course discussion ↗</a></footer>
+<script>
+const find=document.querySelector<HTMLInputElement>('#find')!;
+const rows=Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-entry]'));
+const zh=document.querySelector<HTMLAnchorElement>('#zh')!,base=zh.href;
+function filter(){
+ const terms=find.value.toLowerCase().split(/[^a-z0-9]+/).filter(t=>t.length>1&&!['what','why','how','can','do','the','is','to','my','are','does','in','for'].includes(t));
+ let n=0;
+ for(const row of rows){
+  row.hidden=!terms.every(t=>row.textContent?.toLowerCase().includes(t));
+  if(!row.hidden)n++;
+ }
+ document.querySelector('#matches')!.textContent=find.value?(n?n+' matches':'No match. Try a shorter term or ask the tutor.'):'';
+}
+function focusEntry(){
+ const id=location.hash.slice(1),row=rows.find(x=>x.id===id);
+ zh.href=base;
+ if(row){
+  find.value='';filter();row.open=true;
+  zh.href=row.querySelector<HTMLAnchorElement>('a[hreflang]')!.href;
+  row.scrollIntoView();
+ }else if(id==='course')zh.href=base+'about/#course';
+ else if(id==='lessons')zh.href=base+'lessons/';
+}
+find.value=new URL(location.href).searchParams.get('q')||'';
+find.addEventListener('input',filter);
+document.querySelector('#filter')!.addEventListener('submit',e=>{e.preventDefault();filter();document.querySelector('[data-entry]:not([hidden])')?.scrollIntoView()});
+window.addEventListener('hashchange',focusEntry);
+filter();focusEntry();
+</script>
+</body></html>
+<style>
+:global(html){color-scheme:light dark;scroll-padding-top:1.2rem}
+body{font:17px/1.6 system-ui,sans-serif;background:light-dark(#fbfcff,#111725);color:light-dark(#19283e,#edf3ff);margin:0}
+header,main,footer{max-width:860px;margin:auto;padding:1rem clamp(18px,5vw,54px)}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:800;color:inherit}.links{justify-content:flex-start;gap:8px 22px;font-size:15px;padding:14px 0;border-bottom:1px solid #8398bd55}
+a,.tag,.logo span{color:light-dark(#234cc1,#a4c5ff)}a{text-underline-offset:4px}nav a{text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+.tag{font-size:12px;letter-spacing:.12em;font-weight:bold;margin-top:2rem}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:12px 0 24px}
+h2{margin:2rem 0 .5rem}form div{display:flex;gap:8px;margin-top:8px}
+input,button,:global(#tutor button){font:inherit;border:1px solid #8294ad;border-radius:10px;padding:12px;min-width:0}
+input{flex:1}button,:global(#tutor button){background:#234cc1;color:white;cursor:pointer}
+details{border-bottom:1px solid #8398bd55;padding:16px 0}summary{cursor:pointer;font-weight:600}details[open]{padding:18px;background:#809acd13;border-radius:12px}
+footer{padding-bottom:50px}
+</style>

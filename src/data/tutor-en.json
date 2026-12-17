@@ -1,0 +1,342 @@
+{
+  "qa-000001": [
+    "Why does /help open BotFather?",
+    "Open the bot you created. BotFather manages bots, while your bot talks to Hermes."
+  ],
+  "qa-000002": [
+    "Why is my model URL invalid?",
+    "Check the service endpoint format first. Enter the URL and the API key in separate fields."
+  ],
+  "qa-000003": [
+    "Do I need another subscription?",
+    "Check your provider, sign-in method and quota. A chat subscription and API usage can be billed separately."
+  ],
+  "qa-000004": [
+    "Can I use Windows or an older computer?",
+    "Try your existing machine first. Compare your operating system with the requirements for your Hermes release."
+  ],
+  "qa-000005": [
+    "Can Telegram run tasks while my computer sleeps?",
+    "No. Keep the machine running Hermes awake and connected. The phone only sends messages."
+  ],
+  "qa-000006": [
+    "How do I move to another computer or AI tool?",
+    "Back up your notes and Skills. Test one copy of each on the new device and reconnect accounts and tools."
+  ],
+  "qa-000007": [
+    "Hermes or Harness?",
+    "Hermes is a tool. Harness engineering defines how an AI reads information, acts and checks its work."
+  ],
+  "qa-000008": [
+    "How can AI learn my writing style without articles?",
+    "Use work messages or voice transcripts. Compare examples that sound like you with ones that do not, then test on a new draft."
+  ],
+  "qa-000009": [
+    "Does a high SEO score guarantee rankings?",
+    "No. Use the plugin to check titles, descriptions and structure, then review accuracy and usefulness."
+  ],
+  "qa-000010": [
+    "Which WordPress SEO plugin should I install?",
+    "Hans recommends Rank Math SEO. Back up your site and check your permissions before searching under Plugins → Add New."
+  ],
+  "qa-000011": [
+    "Can I start without coding?",
+    "Yes. Start with Chapter 1. Once Hermes responds, ask about a familiar note and check the answer."
+  ],
+  "qa-000012": [
+    "Do I need to move from Notion to Obsidian?",
+    "Keep Notion if it works for you. Test whether AI can read a copied note, export or connected workspace."
+  ],
+  "qa-000013": [
+    "Do I have to leave Heptabase?",
+    "Try a copy of one card and its attachments. Check that links and context survive before moving more."
+  ],
+  "qa-000014": [
+    "Does the course teach n8n setup?",
+    "Chapter 5 covers tool selection and workflows. For installation, nodes and maintenance, use the n8n documentation."
+  ],
+  "qa-000015": [
+    "Where are the course materials?",
+    "Sign in to the classroom and open Lesson 9-3."
+  ],
+  "qa-000016": [
+    "Will I build and launch a complete app?",
+    "The course helps you prototype a small workflow. Full development, payment integration and release operations are outside its scope."
+  ],
+  "qa-000017": [
+    "Do I need a GPU to reduce token use?",
+    "No. Check usage by task, trim irrelevant context and avoid repeated retries before considering hardware."
+  ],
+  "qa-000018": [
+    "How do I verify AI citations?",
+    "Request the claim, source, date and supporting passage. Open the original and check each important claim."
+  ],
+  "qa-000019": [
+    "Should every note become a Skill?",
+    "Keep reference material in your knowledge base. Turn recurring steps and decisions into Skills."
+  ],
+  "qa-000020": [
+    "What should I try first?",
+    "Ask one question about an existing note. Check the exact passage and source before adding more tools."
+  ],
+  "qa-000021": [
+    "Can I run multiple Telegram bots?",
+    "Give each bot its own Hermes profile, data directory and credentials. Renaming a chat does not isolate data."
+  ],
+  "qa-000022": [
+    "Can AI edit highlights to music?",
+    "The course covers documenting editing decisions. Automatic highlight selection and beat matching need a suitable media tool."
+  ],
+  "qa-000023": [
+    "How long will lessons be updated?",
+    "Updates are planned. Check classroom announcements for the current schedule and coverage."
+  ],
+  "qa-000024": [
+    "Do I need to rebuild my existing notes?",
+    "Keep them. Use Chapter 2 to identify each project, owner, update schedule and task the notes support."
+  ],
+  "qa-000025": [
+    "Can I start without documented procedures?",
+    "Compare an original brief with a finished job. Ask AI to draft the rules and verify the decisions yourself."
+  ],
+  "qa-000026": [
+    "How do I calculate the return on AI?",
+    "Count setup, maintenance and subscription costs. Compare them with saved time, income and reusable assets in Lesson 9-2."
+  ],
+  "qa-000027": [
+    "Do I need to commit to one AI vendor?",
+    "Compare quality, data restrictions and total cost, then decide whether to build, buy or skip."
+  ],
+  "qa-000028": [
+    "Does the course cover ongoing operations?",
+    "It covers adoption, quality, time and cost reviews. Real-time token monitoring and incident engineering need separate work."
+  ],
+  "qa-000029": [
+    "How do I check a third-party package?",
+    "Verify its source and requested permissions. Test with recoverable sample data before allowing changes."
+  ],
+  "qa-000030": [
+    "Can I upload company documents?",
+    "Follow company policy first. Classify public, internal and sensitive documents and choose access accordingly."
+  ],
+  "qa-000031": [
+    "Are there practical examples?",
+    "Yes. Examples cover knowledge bases, Skills, integrations, proposals and content, including the decisions you still need to make."
+  ],
+  "qa-000032": [
+    "Can I preview a lesson?",
+    "Check the public course page for currently available previews. Lesson 1-3 was offered previously."
+  ],
+  "qa-000033": [
+    "Can my AI avatar help me learn a language?",
+    "Describe a real situation and what you want to say. Ask for a sample exchange, follow-up questions and feedback."
+  ],
+  "qa-000034": [
+    "Can I use AI for content marketing?",
+    "Build one sourced brief from product information or interviews, then adapt it for discovery, trust and purchase decisions."
+  ],
+  "qa-000035": [
+    "Where is the August 27 replay?",
+    "Technical issues interrupted that event. Use the written highlights and examples. The available clips are incomplete."
+  ],
+  "qa-000036": [
+    "Can I draft technical documents with AI?",
+    "Use AI for a first draft. A responsible reviewer must verify equipment models, numbers, standards and approval requirements."
+  ],
+  "qa-000037": [
+    "Can I track expenses without building an app?",
+    "Start with an exported transaction list. Let AI categorize it and check the totals and categories yourself."
+  ],
+  "qa-000038": [
+    "Which models work with Hermes?",
+    "The course demonstrates ChatGPT and Codex. Other providers have different sign-in methods, limits and local requirements."
+  ],
+  "qa-000039": [
+    "Can several agents work together?",
+    "Yes, if each has the tools, model access and clear deliverables. The course explains model switching and integration."
+  ],
+  "qa-000040": [
+    "Will the course help me find clients?",
+    "Start with evidence of real demand and willingness to pay. Test a small proposal. Client work is not guaranteed."
+  ],
+  "qa-000041": [
+    "Where can a small business start?",
+    "Collect product facts, customer questions and service rules. Start with one marketing or support task."
+  ],
+  "qa-000042": [
+    "Which task should I automate first?",
+    "Pick frequent work with accessible inputs, verifiable results and reversible mistakes."
+  ],
+  "qa-000043": [
+    "Must I replace existing business software?",
+    "Check for exports, file access or an API. Skills capture your procedure, while connectors and permissions determine access."
+  ],
+  "qa-000044": [
+    "Can I create Skills in plain language?",
+    "Yes. Lesson 2-4 covers roles, workflow and acceptance criteria for a reusable Skill."
+  ],
+  "qa-000045": [
+    "Can AI troubleshoot using course notes?",
+    "Provide the notes, current error and relevant settings. Request a source and one testable step."
+  ],
+  "qa-000046": [
+    "May I adapt the templates?",
+    "Adapt class templates to your needs. Check external tools separately for modification, redistribution and commercial rights."
+  ],
+  "qa-000047": [
+    "How much time will templates save?",
+    "They reduce setup work on folders, instructions and examples. You still supply content and check results."
+  ],
+  "qa-000048": [
+    "Can HR use this for staff questions?",
+    "Start with policies stripped of personal details. Cite the rule and refer unsupported cases to HR."
+  ],
+  "qa-000049": [
+    "Must my notes app be open source?",
+    "No. Check whether you can save and export data and whether your AI can read or edit it."
+  ],
+  "qa-000050": [
+    "Is my Hermes installation frozen?",
+    "Look for progress or an error first. Some installations finish after a wait. Waiting alone cannot fix an error."
+  ],
+  "qa-000051": [
+    "Why is there no sign-in screen?",
+    "Send a test message first. If Hermes responds, the current model works. Check provider settings to switch accounts."
+  ],
+  "qa-000052": [
+    "Why do I only see Nous Portal?",
+    "Verify your account authorization and expand the full provider list before ruling out OpenAI."
+  ],
+  "qa-000053": [
+    "What does HTTP 429 mean?",
+    "You may have reached a rate or usage limit. Check the provider quota before retrying."
+  ],
+  "qa-000054": [
+    "Why is my Telegram bot silent?",
+    "Test Hermes directly on the host computer. If it works, check the gateway and the phone connection."
+  ],
+  "qa-000055": [
+    "Where do I approve a Telegram pairing code?",
+    "Approve the request on the computer running Hermes. The bot is waiting for its owner to authorize a new user."
+  ],
+  "qa-000056": [
+    "Which Telegram user ID should I enter?",
+    "Enter your own numeric user ID. This controls who can access Hermes. Keep the bot token private."
+  ],
+  "qa-000057": [
+    "Can I connect LINE?",
+    "A LINE integration can be assessed separately. Start with Telegram to verify your setup."
+  ],
+  "qa-000058": [
+    "How can AI review product requirements?",
+    "Collect past decisions, features and exceptions. Ask AI to compare a new request and list conflicts and open questions."
+  ],
+  "qa-000059": [
+    "Why does my Gemini subscription not work?",
+    "Gemini chat and the API use separate access and billing. Check the API credentials and quota required by Hermes."
+  ],
+  "qa-000060": [
+    "Do the bot name and username have to match?",
+    "No. Choose a display name and a unique username ending in bot."
+  ],
+  "qa-000061": [
+    "Why do my Telegram commands look different?",
+    "Send a normal message first. Menus vary by version and configuration."
+  ],
+  "qa-000062": [
+    "Where can I ask for help?",
+    "Post in the course discussion with the lesson, steps and exact error. Remove credentials and personal details."
+  ],
+  "qa-000063": [
+    "Should I reuse my Codex CLI sign-in?",
+    "If you already signed in locally and want to reuse it, Hans recommends entering y at that prompt."
+  ],
+  "qa-000064": [
+    "How do I test a quotation Skill?",
+    "Try unseen quotes and check figures and editing time. Add missing field rules and use spreadsheet formulas for calculations."
+  ],
+  "qa-000065": [
+    "Why is my selected Codex model unsupported?",
+    "Enter /model in Hermes and select an available model for the active sign-in method."
+  ],
+  "qa-000066": [
+    "Why do AI tools produce different results?",
+    "Compare the same inputs, tools and review process. Use formulas for figures and dedicated generators for media."
+  ],
+  "qa-000067": [
+    "How do I get consistent product documents?",
+    "Provide an approved example and a blank template. Test three products against approved outputs in fresh conversations."
+  ],
+  "qa-000068": [
+    "How can Hermes learn my style?",
+    "Use /learn with representative articles to create a plain-text writing Skill."
+  ],
+  "qa-000069": [
+    "Which knowledge base template works with Claude?",
+    "Use the cloud Skill for web Claude. Use the offline starter instructions for local desktop or terminal workflows."
+  ],
+  "qa-000070": [
+    "Where is the instructor’s AGENTS.md?",
+    "Open the Lesson 2-2 materials. Compare the instructor version with the starter instructions and adapt it to your workflow."
+  ],
+  "qa-000071": [
+    "How do I export Gemini conversations?",
+    "Use Google Takeout for Gemini Apps activity. Distinguish raw conversations from a summary of preferences."
+  ],
+  "qa-000072": [
+    "Should I install Hermes on a spare laptop?",
+    "Hans uses his everyday computer for access to work tools. A spare environment is useful for practice with test files."
+  ],
+  "qa-000073": [
+    "Is browser setup complete?",
+    "If the browser tool selection screen confirms success, continue to the next step."
+  ],
+  "qa-000074": [
+    "Can AI help with case handovers?",
+    "Remove personal identifiers, standardize the record and draft a handover summary. Leave case decisions to people."
+  ],
+  "qa-000075": [
+    "Can I keep my current publishing tool?",
+    "Yes. Use your AI avatar for research and drafting. Assign publishing to a single tool to avoid duplicates."
+  ],
+  "qa-000076": [
+    "Which file should I give the AI?",
+    "Open the master file guide at the top of the course folder. Look for the paste-ready version marked 1-貼上版."
+  ],
+  "qa-000077": [
+    "Why is a provider missing from Main model?",
+    "Connect it in Providers first. Return to Main model after the connection succeeds."
+  ],
+  "qa-000078": [
+    "How do I translate the Hermes interface?",
+    "Back up your settings. Change interface text, personality menus and Skill descriptions separately, restarting after each change."
+  ],
+  "qa-000079": [
+    "Can MCP access an internal system?",
+    "Check for an MCP connector or API, company data rules and the permissions required for access."
+  ],
+  "qa-000080": [
+    "Why did Windows block Python during setup?",
+    "Smart App Control may be blocking Python. Verify the installer and consult your administrator before changing security settings."
+  ],
+  "qa-000081": [
+    "How do I use Higgsfield or check Firefly progress?",
+    "Connect the official Higgsfield app in ChatGPT with a paid plan. For a long Firefly wait, check generation history first."
+  ],
+  "qa-000082": [
+    "Where is my AI Avatar newsletter?",
+    "Search the inbox used for enrollment, including spam and promotions. The first two issues went out in the second week of December 2026."
+  ],
+  "qa-000083": [
+    "Where can I watch student livestreams?",
+    "Scroll to the bottom of the classroom lesson list. The November 30 replay is available. Check the live page for upcoming sessions."
+  ],
+  "qa-000084": [
+    "Where can I join the course LINE group?",
+    "Sign in to the classroom and open Announcements. Use the latest invitation there."
+  ],
+  "qa-000085": [
+    "Should confidential files stay offline?",
+    "Separate general, sensitive and strictly local files. De-identify sensitive inputs and keep restricted files away from cloud sync and cloud-connected agents."
+  ]
+}
