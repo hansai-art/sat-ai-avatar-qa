@@ -17,6 +17,10 @@ for(const args of [[astroBin,'check'],['--test',...fs.readdirSync('tests').filte
   const result=spawnSync(process.execPath,args,{stdio:'inherit',env});
   if(result.status!==0)process.exit(result.status || 1);
 }
+// Pages Functions advanced mode: use the lockfile's esbuild for JSON import attributes.
+const {build}=await import('esbuild');
+await build({entryPoints:['tutor/worker.mjs'],bundle:true,format:'esm',platform:'browser',target:'es2022',outfile:'dist/_worker.js'});
+fs.writeFileSync('dist/_routes.json',JSON.stringify({version:1,include:['/api/ask','/api/feedback'],exclude:[]}));
 const files=fs.readdirSync('dist',{recursive:true,withFileTypes:true}).filter(x=>x.isFile());
 if(files.length>20000)throw new Error('超過 Cloudflare Pages 免費方案的 20,000 個檔案上限');
 for(const file of files)if(fs.statSync(path.join(file.parentPath,file.name)).size>25*1024*1024)throw new Error(`${file.name} 超過 Cloudflare Pages 單檔 25MiB 上限`);
