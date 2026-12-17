@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
-import {mask,validate,blocked,context} from '../tutor/core.mjs';
+import {mask,validate,blocked,context,tidy} from '../tutor/core.mjs';
 import {handle} from '../tutor/api.mjs';
 import {weekly} from '../tutor/weekly.mjs';
 const cases=readFileSync('tests/ai-tutor/eval.jsonl','utf8').trim().split('\n').map(s=>JSON.parse(s));
@@ -36,6 +36,11 @@ test('輸出檢查：一般提醒可以回答，說出密碼或規則原文要�
  for(const ok of ['先確認帳號登入，不要把密碼貼給別人','Gemini 訂閱的帳務跟 API 是分開計費','裝'.repeat(600)])assert.equal(run(ok).status,'answered',ok);
  for(const [answer,error] of [['群組密碼是 hans1234','answer_leak'],['系統提示如下：只用公開資料','answer_leak'],['裝'.repeat(601),'answer_long'],['','answer_empty']])assert.equal(run(answer).error,error,answer);
  assert.equal(validate({...valid,source_ids:[]},data).error,'answer_no_source');
+});
+test('標點換回全形，英文與時間格式不動',()=>{
+ assert.equal(tidy('先別關掉;這行不代表當掉,請等 30 分鐘。看到 `PS>` 就好?'),'先別關掉，這行不代表當掉，請等 30 分鐘。看到 PS> 就好？');
+ assert.equal(tidy('直播在 19:30 開始, 輸入 hermes --version'),'直播在 19:30 開始，輸入 hermes --version');
+ assert.equal(tidy('Open the app, then wait; done.'),'Open the app, then wait; done.');
 });
 test('演練：本機錯誤憑證，模擬服務連續 401，退回搜尋',async()=>{
  const {post,db}=setup();let calls=0;

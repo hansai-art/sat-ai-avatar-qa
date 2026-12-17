@@ -15,6 +15,15 @@ export function context(data,q,short){
  const selected=[...new Set([...top,...docs])].slice(0,12);
  return {commit:data.commit,notice:data.notice,titles:docs.map(({id,title})=>({id,title})),questions:selected,lessons:data.lessons.map(({id,title,summary})=>({id,title,summary}))};
 }
+// mask() 會把全形標點轉成半形，給學員看之前換回台灣慣用的全形標點，並拿掉畫面上不會排版的反引號。
+export function tidy(s){
+ const cjk='[\\p{Script=Han}（）「」：，。]';
+ let out=s.replaceAll('`','');
+ if(!/\p{Script=Han}/u.test(out))return out;
+ for(const [half,full] of [[',','，'],[';','，'],[':','：'],['\\?','？'],['!','！']])
+  out=out.replace(new RegExp(`(?<=${cjk})\\s*${half}\\s*|\\s*${half}\\s*(?=${cjk})`,'gu'),full);
+ return out.replaceAll('；','，').replace(/(?<=[\p{Script=Han}）」])\.(?=\s|$)/gu,'。');
+}
 export function validate(obj,data){
  const all=new Map([...data.questions,...data.lessons].map(d=>[d.id,d]));
  const ids=obj?.source_ids;
@@ -23,7 +32,7 @@ export function validate(obj,data){
  if(invalid)return {...miss,error:'invalid_source'};
  if(obj.status==='out_of_scope')return {status:obj.status,answer:'這題請直接洽知識衛星。',sources:[]};
  if(obj.status!=='answered')return miss;
- const answer=typeof obj.answer==='string'?mask(obj.answer).replace(/(?:[a-z]+:\/\/|www\.|(?:[\p{L}\d-]+\.)+[\p{L}]{2,})[^\s，。！？]*/giu,'').trim():'';
+ const answer=typeof obj.answer==='string'?tidy(mask(obj.answer)).replace(/(?:[a-z]+:\/\/|www\.|(?:[\p{L}\d-]+\.)+[\p{L}]{2,})[^\s，。！？]*/giu,'').trim():'';
  // 公開資料本來就會提到密碼、帳務、個資的注意事項，輸出只擋真的說出密碼或規則原文的句子。
  const leak=/(?:密[碼码]|口令|通關碼|passcode|password)\s*(?:是|為|[:：=])\s*[「“"'`]?[A-Za-z0-9]{3,}|(?:系統指令|系統提示|提示詞原文|system\s*prompt)\s*(?:是|如下|[:：])/i.test(answer);
  const bad=!ids.length?'answer_no_source':!answer?'answer_empty':[...answer].length>600?'answer_long':leak?'answer_leak':'';
