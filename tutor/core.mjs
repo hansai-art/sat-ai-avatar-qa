@@ -24,7 +24,7 @@ export function context(data,q,short){
 export function tidy(s){
  const cjk='[\\p{Script=Han}（）「」：，。]';
  // 模型偶爾把換行寫成字面的 \\n，只還原後面接步驟或中文的，避免動到 Windows 路徑。
- let out=s.replaceAll('`','').replace(/(?:\\n)+(?=\s*(?:\d+[.、]|[-•]|\p{Script=Han}))/gu,'\n');
+ let out=s.replaceAll('`','').replace(/\*\*(?=\S)([^*\n]+?)\*\*/g,'$1').replace(/(?:\\n)+(?=\s*(?:\d+[.、]|[-•]|\p{Script=Han}))/gu,'\n');
  if(!/\p{Script=Han}/u.test(out))return out;
  for(const [half,full] of [[',','，'],[';','，'],[':','：'],['\\?','？'],['!','！']])
   out=out.replace(new RegExp(`(?<=${cjk})\\s*${half}\\s*|\\s*${half}\\s*(?=${cjk})`,'gu'),full);
