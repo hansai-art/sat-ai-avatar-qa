@@ -75,7 +75,7 @@ export async function generate(env,data,q,usage,send=fetch,sleep=wait){
    usage.known++;
    const raw=json.output.flatMap(m=>m.content||[]).find(c=>c.type==='output_text');
    const out=validate(JSON.parse(raw.text),input);
-   if(['http_429','timeout'].includes(usage.error))usage.error=null;
+   if(usage.error==='http_429')usage.error=null; // 逾時那次 OpenAI 可能照樣計費，錯誤碼留著讓 api 算進用量
    return out;
   }catch(e){
    if(!counted)billed++;
