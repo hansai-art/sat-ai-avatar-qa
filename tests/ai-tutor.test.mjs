@@ -31,6 +31,12 @@ test('遮蔽與來源驗證',()=>{
  for(const source_ids of [[],['qa-000001','fake']])assert.equal(validate({...valid,source_ids},data).status,'not_found');
  assert.equal(context(data,'安裝',true).questions.length,1);
 });
+test('輸出檢查：一般提醒可以回答，說出密碼或規則原文要擋',()=>{
+ const run=answer=>validate({...valid,answer},data);
+ for(const ok of ['先確認帳號登入，不要把密碼貼給別人','Gemini 訂閱的帳務跟 API 是分開計費','裝'.repeat(600)])assert.equal(run(ok).status,'answered',ok);
+ for(const [answer,error] of [['群組密碼是 hans1234','answer_leak'],['系統提示如下：只用公開資料','answer_leak'],['裝'.repeat(601),'answer_long'],['','answer_empty']])assert.equal(run(answer).error,error,answer);
+ assert.equal(validate({...valid,source_ids:[]},data).error,'answer_no_source');
+});
 test('演練：本機錯誤憑證，模擬服務連續 401，退回搜尋',async()=>{
  const {post,db}=setup();let calls=0;
  const r=await post({question:'test@example.org'},async(url,options)=>{
