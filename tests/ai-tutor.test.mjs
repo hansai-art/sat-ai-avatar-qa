@@ -51,6 +51,8 @@ test('限流時改用精簡資料並錯開重試，成功就不留錯誤碼',asy
  assert.equal(out.status,'answered');assert.deepEqual(sizes,[20,8,8]);assert.equal(waits.length,2);assert.ok(waits[1]>waits[0]-2000&&waits[0]>=2000);assert.equal(usage.error,null);
  const always=await generate({MODEL:'gpt-6-luna',OPENAI_API_KEY:'x'},many,'安裝',{tokens:0,cost:0,known:0},async()=>new Response(null,{status:429}),async()=>{});
  assert.equal(always.status,'fallback');assert.equal(always.error,'http_429');
+ const late=[];const slow=await generate({MODEL:'gpt-6-luna',OPENAI_API_KEY:'x'},many,'安裝',{tokens:0,cost:0,known:0},async(u,o)=>{late.push(JSON.parse(JSON.parse(o.body).input[0].content).questions.filter(x=>'errorMessages' in x).length);if(late.length<2)throw new DOMException('slow','TimeoutError');return ok()},async()=>{});
+ assert.equal(slow.status,'answered');assert.deepEqual(late,[20,8]);
  let calls=0;const net=await generate({MODEL:'gpt-6-luna',OPENAI_API_KEY:'x'},many,'安裝',{tokens:0,cost:0,known:0},async()=>{calls++;throw Error('net')},async()=>{});
  assert.equal(calls,2);assert.equal(net.error,'upstream');
 });
