@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {LIVE} from '../lib/live.mjs';
+import {href} from '../lib/content';
 ---
-<BaseLayout title={`${LIVE.name}｜學員專屬直播`} shareTitle={`${LIVE.name}｜${LIVE.title}`} description={`${LIVE.timeText}學員專屬直播，填寫 email 立刻收到直播連結，也可以先留下想問的問題。`} noindex bare>
+<BaseLayout title={`${LIVE.name}｜學員專屬直播`} shareTitle={`${LIVE.name}｜${LIVE.title}`} description={`${LIVE.timeText}學員專屬直播，認識 ChatGPT dot，跟 Muse 與 Claude Duet 放在一起比較，再用 ChatGPT 和課程 AI 助教實作一次。填寫 email 立刻收到直播連結。`} noindex bare>
   <div class="live-page">
     <header class="live-hero">
       <p class="eyebrow">學員專屬直播</p>
@@ -12,6 +13,7 @@ import {LIVE} from '../lib/live.mjs';
         <div><dt>時間</dt><dd>{LIVE.timeText}</dd></div>
         <div><dt>形式</dt><dd>{LIVE.format}</dd></div>
         <div><dt>講師</dt><dd>林思翰 Hans</dd></div>
+        <div><dt>課前準備</dt><dd>{LIVE.prep}</dd></div>
       </dl>
     </header>
 
@@ -22,7 +24,7 @@ import {LIVE} from '../lib/live.mjs';
           <label for="live-email">Email</label>
           <input id="live-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" />
           <label for="live-question">想在直播聽到什麼問題？<span class="live-optional">選填</span></label>
-          <textarea id="live-question" name="question" rows="4" maxlength="2000" placeholder="例如：Claude Duet 跟課程裡的 Hermes Agent 可以一起用嗎？"></textarea>
+          <textarea id="live-question" name="question" rows="4" maxlength="2000" placeholder="例如：ChatGPT dot 跟課程裡的 Hermes Agent 可以一起用嗎？"></textarea>
           <div class="live-hp" aria-hidden="true"><label>網站<input name="website" tabindex="-1" autocomplete="off" /></label></div>
           <button type="submit" class="primary-button live-submit">寄給我直播連結</button>
           <p class="live-error" role="alert" hidden></p>
@@ -48,6 +50,64 @@ import {LIVE} from '../lib/live.mjs';
         </ol>
       </section>
     </div>
+
+    <section class="live-block" id="dot" aria-labelledby="dot-title">
+      <h2 id="dot-title">認識 ChatGPT dot，你的個人 AI 助理</h2>
+      <p class="live-lead">平常用 ChatGPT 是問一句，回一句。dot 是你交代一個目標，它在背景繼續做，做完或需要你決定時再來找你。OpenAI 把這個助理叫做 dot，放在 ChatGPT 裡面，三個助理裡最早在台灣開放。</p>
+      <ul class="live-cards">
+        {LIVE.dot.map(([head, body]) => <li><strong>{head}</strong><span>{body}</span></li>)}
+      </ul>
+      <h3>在台灣怎麼開始用</h3>
+      <ol class="live-steps">
+        {LIVE.dotStart.map(([head, body]) => <li><strong>{head}</strong><span>{body}</span></li>)}
+      </ol>
+      <p class="live-tip">沒有付費方案也能參加，今晚的實作用免費版 ChatGPT 就能做。</p>
+    </section>
+
+    <section class="live-block" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">三個 AI 助理放在一起看</h2>
+      <div class="live-table"><table>
+        <thead><tr>{LIVE.compare.head.map((c) => <th scope="col">{c || <span class="sr-only">項目</span>}</th>)}</tr></thead>
+        <tbody>{LIVE.compare.rows.map(([head, ...cells]) => <tr><th scope="row">{head}</th>{cells.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table></div>
+      <p class="live-src">資料查詢日 2026/12/18，開放進度依帳號而異。來源：{LIVE.sources.map(([name, url], i) => <>{i > 0 && '，'}<a href={url} target="_blank" rel="noopener">{name}</a></>)}</p>
+    </section>
+
+    <section class="live-block" id="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">今晚一起動手，三步驟</h2>
+      <ol class="live-do">
+        <li>
+          <h3>用 ChatGPT 把問題問清楚</h3>
+          <p>打開 ChatGPT，貼上這段提示詞，最後一行寫你卡住的事。沒有卡住的話，改寫你最想用 AI 省下哪一件工作。</p>
+          <pre id="live-prompt">{LIVE.prompt}</pre>
+          <div class="live-actions">
+            <button type="button" class="primary-button" id="live-copy">複製提示詞</button>
+            <a class="live-secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">打開 ChatGPT</a>
+          </div>
+        </li>
+        <li>
+          <h3>拿整理好的問題去問課程 AI 助教</h3>
+          <p>打開問答庫首頁，把 ChatGPT 整理好的那句話貼給 AI 助教。看完答案下面的出處，再按有沒有解決。還沒解決的，直播時我來回答。</p>
+          <div class="live-actions"><a class="primary-button" href={href('/')}>去問 AI 助教</a></div>
+        </li>
+        <li>
+          <h3>分享你的 ChatGPT 對話連結</h3>
+          <p>在 ChatGPT 對話按「分享」，建立連結，貼到直播聊天室。貼之前先看一遍，裡面不要有姓名，電話，密碼或公司機密。</p>
+        </li>
+      </ol>
+      <p class="live-tip">直播會錄影。你貼的對話連結與直播截圖會整理成課程成果，也會提供給 OpenAI 作為審查資料，引用時會拿掉姓名。不想公開可以不貼，一樣能參加。</p>
+    </section>
+
+    <section class="live-block" id="ai-tutor" aria-labelledby="ai-tutor-title">
+      <h2 id="ai-tutor-title">關於課程 AI 助教</h2>
+      <p>2026/12/18 正式開放給《AI 分身》學員使用。由知識衛星委託，方城市行銷建置與營運，使用 OpenAI API，只根據課程問答庫回答，查不到就直接說查不到，請你到課程留言。每次改版都要先通過 60 題考試才會上線。</p>
+    </section>
+
+    <section class="live-block" id="english" lang="en" aria-labelledby="english-title">
+      <h2 id="english-title">About this session</h2>
+      <p>A live online class for students of the Knowledge Satellite (SAT) course on AI assistants, held on December 18, 2026 at 7:30 PM Taipei time and taught by Hans Lin. Students learn what a ChatGPT dot is and compare it with Meta Muse and Claude Duet. They then use ChatGPT to turn a problem into a clear question, ask the course AI tutor on this site, and share their own ChatGPT conversation links.</p>
+      <p>The AI tutor opened to students on December 18, 2026. It was commissioned by Knowledge Satellite, is built and operated by FUN CITY CO., LTD. (方城市行銷), and answers from the course Q&amp;A library through the OpenAI API.</p>
+    </section>
   </div>
 </BaseLayout>
 
@@ -91,7 +151,38 @@ import {LIVE} from '../lib/live.mjs';
   .live-agenda li::before{content:counter(agenda);position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--signal);color:#fff;font-size:.875rem;font-weight:700;display:grid;place-items:center;}
   .live-agenda strong{display:block;color:var(--ink);font-size:1.02rem;margin-bottom:2px;}
   .live-agenda span{display:block;color:var(--muted);font-size:.94rem;}
+  .live-block{margin-top:20px;background:var(--surface);border-radius:18px;padding:28px 30px;}
+  .live-block h2{font-size:1.45rem;margin:0 0 12px;color:var(--ink);}
+  .live-block h3{font-size:1.08rem;margin:22px 0 12px;color:var(--ink);}
+  .live-block p{margin:0 0 12px;line-height:1.8;color:var(--text);}
+  .live-block p:last-child{margin-bottom:0;}
+  .live-cards,.live-steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;}
+  .live-cards{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;}
+  .live-steps{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:step;}
+  .live-cards li,.live-steps li{background:var(--card);border-radius:14px;padding:16px 18px;margin:0;}
+  .live-cards strong,.live-steps strong{display:block;color:var(--ink);font-size:1.02rem;margin-bottom:4px;}
+  .live-cards span,.live-steps span{display:block;color:var(--muted);font-size:.94rem;line-height:1.7;}
+  .live-steps li{counter-increment:step;}
+  .live-steps strong::before{content:counter(step) '.';color:var(--signal-ink);margin-right:6px;}
+  .live-block p.live-tip{background:var(--signal-wash);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:.94rem;}
+  .live-table{overflow-x:auto;border-radius:14px;background:var(--card);}
+  .live-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.96rem;}
+  .live-table th,.live-table td{border:1px solid var(--hair);padding:12px 10px;text-align:center;vertical-align:middle;line-height:1.6;color:var(--text);}
+  .live-table th{color:var(--ink);font-weight:650;}
+  .live-table tr>:first-child{width:17%;}
+  .live-table thead th:nth-child(2),.live-table td:nth-child(2){background:var(--signal-wash);}
+  .live-block p.live-src{font-size:.81rem;color:var(--muted);margin-top:12px;}
+  .live-do{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:do;}
+  .live-do>li{counter-increment:do;background:var(--card);border-radius:14px;padding:18px 20px;margin:0;}
+  .live-do h3{margin:0 0 6px;}
+  .live-do h3::before{content:counter(do) '.';color:var(--signal-ink);margin-right:8px;}
+  .live-do pre{white-space:pre-wrap;background:var(--surface);border:0;border-radius:10px;padding:14px 16px;margin:0 0 14px;font:inherit;font-size:.94rem;line-height:1.8;color:var(--ink);}
+  .live-do .live-actions{margin-bottom:0;justify-content:flex-start;}
+  .live-do .live-actions .primary-button,.live-do .live-secondary{flex:0 0 auto;}
+  .live-do .live-secondary{background:var(--signal-wash);}
   @media(max-width:860px){
+    .live-cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .live-steps{grid-template-columns:minmax(0,1fr);}
     .live-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"signup" "agenda";}
     .live-signup{position:static;}
   }
@@ -101,7 +192,13 @@ import {LIVE} from '../lib/live.mjs';
     .live-sub{font-size:1.05rem;margin-bottom:16px;}
     .live-facts{flex-direction:column;gap:6px;}
     .live-facts div{display:flex;align-items:baseline;gap:14px;padding:10px 14px;}
-    .live-facts dt{margin:0;flex:0 0 2.6em;font-size:.81rem;}
+    .live-facts dt{margin:0;flex:0 0 4.2em;font-size:.81rem;}
+    .live-block{padding:22px 16px;border-radius:16px;margin-top:16px;}
+    .live-block h2{font-size:1.25rem;}
+    .live-cards li,.live-steps li{padding:14px;}
+    .live-table table{font-size:.81rem;}
+    .live-table th,.live-table td{padding:10px 5px;overflow-wrap:anywhere;}
+    .live-do>li{padding:16px 14px;}
     .live-signup{padding:20px 16px;border-radius:16px;}
     .live-actions{flex-direction:column;}
     .live-actions .primary-button,.live-secondary{flex:none;width:100%;min-height:48px;}
@@ -143,6 +240,18 @@ import {LIVE} from '../lib/live.mjs';
     const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
     if (saved?.liveUrl && saved?.email) showDone(saved, false);
   } catch {}
+
+  const copy = document.querySelector<HTMLButtonElement>('#live-copy')!;
+  copy.addEventListener('click', async () => {
+    const prompt = document.querySelector<HTMLElement>('#live-prompt')!;
+    try {
+      await navigator.clipboard.writeText(prompt.textContent || '');
+      copy.textContent = '已複製';
+    } catch {
+      getSelection()?.selectAllChildren(prompt);
+      copy.textContent = '已選取，請按複製';
+    }
+  });
 
   done.querySelector('#live-again')!.addEventListener('click', () => {
     done.hidden = true;

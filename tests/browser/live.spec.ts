@@ -39,3 +39,13 @@ test('直播報名送出失敗時顯示原因，也不列進網站地圖',async(
  const sitemap=await (await page.request.get('sitemap.xml')).text();
  expect(sitemap).not.toContain('/live/');
 });
+
+test('直播頁寫清楚 ChatGPT dot，比較表，實作步驟與 AI 助教，手機不用左右捲動',async({page})=>{
+ await page.goto('live/');
+ for(const name of ['認識 ChatGPT dot，你的個人 AI 助理','三個 AI 助理放在一起看','今晚一起動手，三步驟','關於課程 AI 助教','About this session'])await expect(page.getByRole('heading',{name,level:2})).toBeVisible();
+ await expect(page.locator('#practice')).toContainText('會提供給 OpenAI 作為審查資料');
+ await page.getByRole('button',{name:'複製提示詞'}).click();
+ await expect(page.locator('#live-copy')).toHaveText(/已複製|已選取/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+ expect(await page.locator('.live-table').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBeTruthy();
+});

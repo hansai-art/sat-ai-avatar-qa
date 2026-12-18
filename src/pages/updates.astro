@@ -2,12 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {href,getPublished} from '../lib/content';
 const fileGuide=(await getPublished()).some(q=>q.id==='qa-000076');
-const updatedAt='2026-12-13';
+const updatedAt='2026-12-18';
 const timeline=[
   {date:'2026-11-06',text:'48 個單元全數上架，課程進入問答與定期直播階段。'},
   {date:'2026-11-27',text:'雲端講義重新整理，資料夾改用「單元編號-完整課名」，每個單元要丟哪個檔案看最上層的總對照表。'},
   {date:'2026-11-30',text:'第一場學員專屬直播「AI 分身小教室」：開課三個月課程更新與 AI 新知識，回放在上課教室單元列表最下面。'},
-  {date:'2026-12-18',text:'第二場學員專屬直播，主題是 Muse 與 Claude Duet，報名與資訊固定看 sat.aieo.tw/live。'},
+  {date:'2026-12-18',text:'課程 AI 助教正式開放，用 OpenAI API 讀課程問答庫回答並附出處，由知識衛星委託，方城市行銷建置與營運。'},
+  {date:'2026-12-18',text:'第二場學員專屬直播，認識 ChatGPT dot，跟 Muse 與 Claude Duet 放在一起比較，並用 ChatGPT 和 AI 助教實作，報名與資訊固定看 sat.aieo.tw/live。'},
 ];
 const cloud=[
   ['讀寫你的知識庫','連 Google Drive 讀寫，直接改 Google 文件，試算表，簡報','接上 Google Drive，在 Library 直接看檔案'],
