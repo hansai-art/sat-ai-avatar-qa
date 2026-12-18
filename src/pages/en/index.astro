@@ -35,7 +35,7 @@ const lessons=(await getLessons()).filter(l=>names[l.id]).sort((a,b)=>a.id.local
 {questions.filter(q=>q.data.lessonRefs.includes(l.id)).map(q=><p><a href={'#'+q.id}>{bank[q.id][0]}</a></p>)}
 <a href={href('/lessons/'+l.id+'/')} hreflang="zh-Hant">Lesson notes (Chinese) ↗</a></details>)}</section>
 <CourseProfile en/>
-</main><footer><a href="#find">Back to search ↑</a> · <a href="https://sat.cool/course/201/comment">Course discussion ↗</a></footer>
+</main><footer><a href="#find">Back to search ↑</a> · <a href="https://sat.cool/course/201/comment">Course discussion ↗</a><p>Commissioned by Knowledge Satellite · Built and operated by 方城市行銷</p></footer>
 <script>
 const find=document.querySelector<HTMLInputElement>('#find')!;
 const rows=Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-entry]'));

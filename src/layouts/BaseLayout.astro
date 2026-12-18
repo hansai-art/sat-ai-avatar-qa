@@ -60,7 +60,7 @@ const hasInstallSteps=(await getInstallSteps()).length>0;
       </aside>}
       <main id="main" class="main-content"><slot/></main>
     </div>
-    <footer class="site-footer">{buildMode==='production'&&<a href={href('/about/')+'#course'}>講師與課程</a>}<span>知識衛星 AI 分身課程問答庫</span><span>內容整理：Hans 林思翰 <span aria-hidden="true">·</span> <a href={href('/about/')}>來源與更新說明</a></span></footer>
+    <footer class="site-footer">{buildMode==='production'&&<a href={href('/about/')+'#course'}>講師與課程</a>}<span>知識衛星 AI 分身課程問答庫</span>{buildMode==='production'&&<span>知識衛星委託，方城市行銷建置與營運</span>}<span>內容整理：Hans 林思翰 <span aria-hidden="true">·</span> <a href={href('/about/')}>來源與更新說明</a></span></footer>
     <script is:inline>
       try{localStorage.removeItem('qa-last-chapter');}catch{}
       (function(){
