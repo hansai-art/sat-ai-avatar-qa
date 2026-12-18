@@ -205,7 +205,37 @@ const words=new Map(Object.entries({
   "帳號與費用": "Billing",
   "觀念釐清": "Concepts",
   "課程範圍與資源": "Course resources",
-  "實際應用": "Use cases"
+  "實際應用": "Use cases",
+  "搜尋結果": "Search results",
+  "依搜尋關聯排序": "By relevance",
+  "依章節與小節順序": "By chapter and lesson",
+  "依最近更新": "Recently updated",
+  "AI 分身課程問答庫首頁": "AI Avatar Q&A home",
+  "AI 分身課程問答庫": "AI Avatar Q&A",
+  "搜尋與全部問題": "Search questions",
+  "手機操控 & 語音輸入 & 介面翻譯（Telegram 安卓系統替代方案）": "Mobile control, voice input and translation",
+  "把 Hermes 接上 Telegram，出門用手機就能交辦，並把操控權限鎖定只給自己的帳號，再設定語音輸入與把介面翻成台灣中文。": "Connect Hermes to Telegram, restrict access to your account, and set up voice input and interface translation.",
+  "直接在搜尋框輸入你卡住的地方，或貼上錯誤訊息。不知道怎麼描述，就從首頁的「依章節瀏覽」找你正在上的那一章，或看新手最常卡住的 10 題。": "Describe the problem or paste an error. You can also browse by chapter or start with the ten most common questions.",
+  "每一題跟知識衛星討論區一樣分成兩塊：上面灰色色塊是同學當時的提問，裡面的白色卡片是老師在課程裡的原始回覆。分隔線下方的「延伸補充」是整理者依課程內容與官方文件補充的步驟，不是老師的原話，想看更細的做法再往下讀。": "The gray panel shows the student’s question. The white card contains the instructor’s original reply. Additional notes are editorial guidance based on course materials and official documentation.",
+  "公開頁面統一以「學員提問」匿名標示，原討論連結與核對紀錄收合在頁尾。官方文件、講師說明及社群討論分別標示，方便判斷來源；外部平台可能仍需要登入。延伸問題不會掛上學員姓名，答案仍需核對來源後才發布。": "Student questions are anonymous. Open the sources section for the original discussion and verification record. Some sources require sign-in. Additional questions are verified editorial examples.",
+  "按搜尋框右邊的截圖按鈕選一張畫面，網站會讀出圖上的文字，找到問答庫收錄過的錯誤訊息就直接幫你帶進搜尋。圖片只在你的瀏覽器處理，不會上傳，也不會通知老師。第一次使用要下載辨識資料，大約等 30 秒，之後幾秒就好。": "Select a screenshot beside the search bar to extract error text locally. The image stays in your browser. The first download takes about 30 seconds.",
+  "網站預設白底，右上角的「深色」按鈕可以切換，下次打開會記住你的選擇。": "Use the theme button in the header. Your browser remembers the setting.",
+  "每題的「來源與核對紀錄」保留內容更新時間、編輯核對日期與資料來源，點開即可查看。工具版本改變時，舊做法可能不再適用；看到「待更新」提醒，先確認題目提到的版本與前提。": "Check the sources section for review dates and applicable versions. Older instructions may no longer apply.",
+  "圖片保留操作重點，移除學員姓名、帳號和金鑰等私人資訊。影片提供外部連結與內容說明，觀看權限仍依原平台設定。": "Screenshots omit private details. Video access depends on the original platform.",
+  "問答公開閱讀，不需要登入。站內搜尋在瀏覽器執行，不會呼叫 AI 產生新答案。使用「問 AI 助教」時，系統會將遮蔽後的問題交給 OpenAI，提問紀錄保留 90 天。請勿填寫個人資料、密碼或金鑰。託管服務仍可能保留一般存取紀錄。": "No sign-in is required. Search runs locally. The AI tutor sends masked questions to OpenAI. Question records are kept for 90 days. Do not enter personal data, passwords or keys. Hosting providers may retain access logs.",
+  "公開閱讀不代表問答與圖片可任意轉載。引用請註明來源；教材及第三方素材依各自權利與授權使用。": "Credit the source when quoting. Course materials, images and third-party content remain subject to their respective licenses.",
+  "只有截圖，沒有錯誤文字": "Search by screenshot",
+  "深色模式": "Dark mode",
+  "答案有適用條件": "Version compatibility",
+  "圖片與影片": "Images and videos",
+  "公開閱讀與查詢": "Access and privacy",
+  "回報問題": "Report an issue",
+  "內容使用": "Using this material",
+  "打開": "Open the ",
+  "，從安裝到手機能對話分成 5 步，每一步列出檢查點與最常見的卡關，先找到你停在哪一步，再點那一步的問題。答案頁下方也會標出這題在安裝流程的第幾步。": " to find the five steps from installation to your first mobile message. Choose a step to see its checklist and questions.",
+  "如果答案過期，或沒有找到相同情況，請到": "Report missing or outdated answers in the ",
+  "課程留言區": "course discussion",
+  "提供問題網址、工具版本與完整錯誤文字。截圖請先遮蔽個人資料與金鑰。": ". Include the URL, version and error text. Hide private information and keys first."
 }));
 const button=document.querySelector('#language-toggle');
 if(button){
@@ -222,6 +252,12 @@ if(button){
  const original=new WeakMap();
  function translate(raw){
   const key=raw.trim();
+  if(!words.has(key)){
+   const count=key.match(/^(.+)（(\d+) 題）$/);
+   if(count)return raw.replace(key,()=>translate(count[1])+' ('+count[2]+')');
+   if(key.includes('・'))return key.split('・').map(translate).join(' · ');
+   if(key.endsWith(' ↗'))return translate(key.slice(0,-2))+' ↗';
+  }
   const value=words.get(key)??key
    .replace(/^新手最常卡住的 (\d+) 題$/,'Top $1 beginner questions')
    .replace(/^看全部 (\d+) 題$/,'All $1 questions')
