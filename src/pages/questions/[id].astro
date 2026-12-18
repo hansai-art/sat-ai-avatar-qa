@@ -1,4 +1,5 @@
 ---
+import translations from '../../data/tutor-en.json';
 import Tutor from '../../components/Tutor.astro';
 import {render} from 'astro:content';
 import {faqKey,courseKey} from '../../lib/faq.mjs';
@@ -53,6 +54,7 @@ const chapterTotal=(await getQuestions()).filter(x=>x.data.publication==='publis
       <header class="answer-header thread-question" aria-label="學員提問">
         <p class="thread-byline" data-pagefind-ignore><span class="thread-avatar thread-avatar-student" aria-hidden="true">學</span><span class="thread-who question-label">學員提問</span>{askedAt&&<time datetime={askedAt}>{slashDate(askedAt)}</time>}</p>
         <h1 data-pagefind-meta="title" data-pagefind-weight="5">{d.title}</h1>
+        <div class="english-summary" lang="en" data-pagefind-ignore>{(translations as Record<string,string[]>)[q.id]?.[1]}<small>Original course discussion and references below are in Chinese.</small></div>
         <div class="answer-meta" data-pagefind-ignore>
           <a class="category-label" data-category={d.type} href={href(`/types/${d.type}/`)}>{label('types',d.type)}</a>
           {d.chapterRefs.slice(1).map(id=><a href={href(`/chapters/${id}/`)}>{label('chapters',id)}</a>)}

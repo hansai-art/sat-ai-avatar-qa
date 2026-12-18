@@ -1,3 +1,4 @@
+import translations from '../data/tutor-en.json';
 import {parseState,serializeState,queryOptions,PAGE_SIZE} from '../lib/search-state.mjs';
 import {facetFilters} from '../lib/faq.mjs';
 import {withBase} from '../lib/paths.mjs';
@@ -143,7 +144,10 @@ async function run(mode:'push'|'replace'='replace',force=false) {
       // colloquial queries. One candidate set drives results and all facet counts.
       try{
         const documents=await catalog();
-        const lexical=rankColloquial(state.q,documents);
+        const lexical=rankColloquial(state.q,documents.map((d:any)=>{
+          const pair=(translations as Record<string,string[]>)[d.id];
+          return pair?{...d,title:d.title+' '+pair[0],summary:d.summary+' '+pair[1]}:d;
+        }));
         const exact=await pagefind.search(state.q,{...options,filters:{}});
         const original=await Promise.all(exact.results.map((r:any)=>r.data()));
         // Include the existing negation retry's matches as well.

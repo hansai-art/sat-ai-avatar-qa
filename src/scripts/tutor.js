@@ -1,7 +1,6 @@
 const root=document.querySelector('#tutor');
 if(root){
- const en=root.dataset.lang==='en';
- const t=(zh,english)=>en?english:zh;
+ const t=(zh,english)=>root.dataset.lang==='en'?english:zh;
  const get=s=>root.querySelector(s);
  const input=get('#tutor-q'), form=get('form'), status=get('[role=status]');
  const actions=get('.feedback-actions'), handoff=get('.handoff'), template=get('#tutor-template');
@@ -15,6 +14,7 @@ if(root){
  root.hidden=false;
  form.onsubmit=async e=>{
   e.preventDefault();
+  const en=root.dataset.lang==='en';
   if(!input.value.trim()||get('form button').disabled)return;
   get('form button').disabled=true;
   actions.hidden=handoff.hidden=true;
@@ -30,7 +30,7 @@ if(root){
    status.textContent=en&&data.status!=='answered'?(data.status==='out_of_scope'?'Please contact the course team directly.':'This question is not in the library yet.'):data.answer;
    for(const item of data.sources){
     const link=document.createElement('a');
-    link.href=en?root.dataset.home+'#'+item.id:item.url;link.textContent=en?'Source · '+(document.getElementById(item.id)?.querySelector('summary,a')?.textContent||item.id):'出處 · '+item.title;
+    link.href=item.url;link.textContent='出處 · '+item.title;
     status.append(document.createElement('br'),link);
    }
    template.value=en?'Question: '+data.question+'\nDevice and version:\nSteps:\nError or issue:\nReferences: '+data.sources.map(x=>x.id).join(', '):'我的問題：'+data.question+'\n裝置與軟體版本：\n操作步驟：\n卡住的地方或錯誤訊息：\n參考題號：'+data.sources.map(x=>x.id).join('、');

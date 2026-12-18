@@ -3,7 +3,7 @@ import {href,buildMode} from '../lib/content';
 interface Props {en?:boolean}
 const {en=false}=Astro.props;
 ---
-{buildMode==='production'&&<section id="tutor" hidden data-pagefind-ignore data-home={href(en?'/en/':'/')} data-lang={en?'en':'zh'}>
+{buildMode==='production'&&<section id="tutor" hidden data-pagefind-ignore data-home={href('/')} data-lang={en?'en':'zh'}>
  <form>
   <label for="tutor-q">{en?"Ask the AI tutor":"問 AI 助教"}</label>
   <p class="muted">{en?"One question at a time, up to 300 characters. OpenAI processes your question. Leave out personal data, passwords and keys.":"會送到 OpenAI 處理，請勿輸入個資或密碼"}</p>
