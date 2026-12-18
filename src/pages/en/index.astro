@@ -1,7 +1,11 @@
+---
+import {href} from '../../lib/content';
+const base=href('/');
+---
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="robots" content="noindex"/><title>AI Avatar Q&amp;A</title>
-<script is:inline>
+<script is:inline define:vars={{base}}>
 try{localStorage.setItem('qa-language','en')}catch{}
 const id=location.hash.slice(1);
 const route=/^qa-\d+$/.test(id)?'/questions/'+id+'/':/^ch\d+-\d+$/.test(id)?'/lessons/'+id+'/':id==='lessons'?'/lessons/':'/';
-location.replace(route+location.search+(route==='/'?location.hash:''));
-</script></head><body><a href="/">AI Avatar Q&amp;A</a></body></html>
+location.replace(base+route.slice(1)+location.search+(route==='/'?location.hash:''));
+</script></head><body><a href={base}>AI Avatar Q&amp;A</a></body></html>
