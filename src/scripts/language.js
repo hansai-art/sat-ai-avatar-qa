@@ -21,6 +21,7 @@ const words=new Map(Object.entries({
   "前往知識衛星留言 ↗": "Course discussion ↗",
   "知識衛星": "SAT",
   "AI 分身": "AI Avatar",
+  "AI 分身問答庫": "AI Avatar Q&A",
   "課程問答庫": "Course Q&A",
   "問答首頁": "Q&A home",
   "全部問題": "All questions",
