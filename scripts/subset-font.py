@@ -56,7 +56,7 @@ def unicode_ranges(points):
 cmap = set(TTFont(SOURCE).getBestCmap())
 latin = {c for c in cmap if c < 0x300 or 0x2000 <= c <= 0x206F}
 home = characters(ROOT / 'dist/index.html')
-for script in (ROOT / 'src/scripts').glob('*.ts'):
+for script in sorted((ROOT / 'src/scripts').glob('*.[jt]s')):
     home.update(map(ord, script.read_text()))
 for component in (ROOT / 'src').rglob('*.astro'):
     # Inline client scripts also render labels, such as the return-to-results
@@ -64,6 +64,10 @@ for component in (ROOT / 'src').rglob('*.astro'):
     for script in re.findall(r'<script\b[^>]*>(.*?)</script>', component.read_text(), re.S):
         home.update(map(ord, script))
 home.update(map(ord, '＋−›⌂'))  # CSS-generated UI controls also appear on the homepage.
+for style in [*(ROOT / 'src').rglob('*.css'), *(ROOT / 'src').rglob('*.astro')]:
+    # Symbols drawn by CSS (such as the check mark in lesson lists) never reach the HTML.
+    for value in re.findall(r'''content:\s*(["'])(.*?)\1''', style.read_text()):
+        home.update(map(ord, value[1]))
 home = home & cmap - latin
 content = set().union(*(characters(p) for p in (ROOT / 'dist').rglob('*.html')))
 content = content & cmap - latin - home

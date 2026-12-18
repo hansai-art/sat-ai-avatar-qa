@@ -33,3 +33,5 @@ python3 scripts/subset-font.py /path/to/SourceHanSansTW-VF.ttf.woff2
 2026-11-14 原始問答上線：71 題補上課堂原文後，「１」「３」等全形數字與原文用字落到 extended 分段，問題頁會多下載約 5MB。依固定來源重新分段，home 520 字 150,732 bytes、content 555 字 174,532 bytes、latin 29,704 bytes，原字型 Unicode 對應仍完整保留。圖片瀏覽器測試確認問題頁沒有請求 extended。
 
 2026-11-14 深淺色切換：加入「深色／淺色」按鈕與截圖比對提示文字後再分段一次，home 525 字 152,244 bytes、content 551 字 173,680 bytes，瀏覽器測試確認問題頁沒有請求 extended。
+
+2026-12-18 雙語介面與新題上線後：有字落到 extended，正式站 178 頁全部會多下載約 5MB。依固定來源重新分段，latin 29,756 bytes、home 734 字 212,652 bytes、content 504 字 165,324 bytes，原字型 20,763 個 Unicode 對應完整保留且無重疊。產製腳本改為一併讀取 `.js` 介面文字與 CSS `content` 符號。390px 逐頁量測 178 頁，沒有頁面請求 extended。AI 助教即時產生的回答，仍可能用到分段外的字。

@@ -1,5 +1,12 @@
 # 更新紀錄
 
+## 2026-12-18 修正 GitHub 檢查與手機字型下載量
+
+- `/en/` 英文入口的連結與轉址改為依 BASE_PATH 產生，子路徑示範建置不再失敗，GitHub Actions 三種模式可以跑完。
+- 重新分段思源黑體。修正前，地圖列出的頁面加上直播頁共 178 頁，首次打開都會下載約 5MB 的 extended 字型，修正後 0 頁。
+- `scripts/subset-font.py` 補抓 `src/scripts` 的 `.js` 文字，以及樣式 `content` 產生的符號（例如單元導覽的「✓」）。
+- 復原方式：`git revert` 這次的 commit 再推上 main。
+
 ## 2026-12-18 新增 AI 助理協作與知識庫位置 4 題
 
 - 新增 qa-000086 至 qa-000089：Muse，Grok Bot，Claude Duet 與 Hermes 的關係，用 Obsidian 筆記讓兩個 AI 交接，用 GitHub 或 Notion 等工具交接，知識庫放本機或 NAS。
