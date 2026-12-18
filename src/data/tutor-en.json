@@ -338,5 +338,21 @@
   "qa-000085": [
     "Should confidential files stay offline?",
     "Separate general, sensitive and strictly local files. De-identify sensitive inputs and keep restricted files away from cloud sync and cloud-connected agents."
+  ],
+  "qa-000086": [
+    "Can Muse, Grok Bot or Claude Duet connect to Hermes?",
+    "Not as a model inside Hermes. They are separate AI assistants. Let them read and write the same place, such as one shared Google Drive folder."
+  ],
+  "qa-000087": [
+    "Can Muse and Grok Bot hand off work through Obsidian?",
+    "Yes. Keep the vault where both can reach it, such as a private GitHub repository or Google Drive. Use one handoff note and have Grok Bot check it on a schedule."
+  ],
+  "qa-000088": [
+    "Can different AI agents hand off work through GitHub?",
+    "Yes, as long as both agents can read and write there. Notion, Trello and Google Docs also work. Pick one place as the master copy."
+  ],
+  "qa-000089": [
+    "Should my Obsidian vault live on my computer or a NAS?",
+    "Keep it on your computer and use the NAS for backup. If you switch computers or mainly use cloud AI, Google Drive is more convenient."
   ]
 }

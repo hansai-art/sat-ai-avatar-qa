@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-13",
-  "scope": "使用者提供資料夾內 Q001 至 Q066 的全部 66 筆問答紀錄，逐筆讀取正文與後續補充。另保留原版 CLASS 存檔映射，不代表平台未提供的其他頁面。 另核對上課教室「全部單元」第 1–2 頁，2026-11-28 也看過第 3–7 頁，沒有新的提問或回覆，逐筆對照列於 classroomImports。 2026-12-13 再核對上課教室「全部」7 頁，11/28 之後新增 6 串（第 1 頁），5 串已回覆並成題 qa-000081 至 qa-000085，1 串（CLASS-46）講師尚未回覆暫不成題。公開留言頁 11/12 之後沒有新留言。",
+  "date": "2026-12-18",
+  "scope": "使用者提供資料夾內 Q001 至 Q066 的全部 66 筆問答紀錄，逐筆讀取正文與後續補充。另保留原版 CLASS 存檔映射，不代表平台未提供的其他頁面。 另核對上課教室「全部單元」第 1–2 頁，2026-11-28 也看過第 3–7 頁，沒有新的提問或回覆，逐筆對照列於 classroomImports。 2026-12-13 再核對上課教室「全部」7 頁，11/28 之後新增 6 串（第 1 頁），5 串已回覆並成題 qa-000081 至 qa-000085，1 串（CLASS-46）講師尚未回覆暫不成題。公開留言頁 11/12 之後沒有新留言。 2026-12-18 再核對上課教室「全部」第 1 頁，CLASS-46 與新增的 CLASS-47 至 49 講師都已回覆，成題 qa-000086 至 qa-000089。這次沒有重看第 2 頁之後與公開留言頁。",
   "summary": {
     "sourceRecords": 66,
     "recordsWithQuestions": 61,
     "nonQuestionRecords": 5,
     "mappedSubquestions": 104,
-    "publishedQuestions": 85,
-    "addedQuestions": 50
+    "publishedQuestions": 89,
+    "addedQuestions": 54
   },
   "ranking": "首頁「新手最常卡住」依 09/12 第一筆跟課實作提問之後的不同留言串數排序，同數再看全部留言串數與最近提問日期，其餘題目依全部留言串數排序。只算原始紀錄，上課教室與公開留言的匯入紀錄，舊課堂存檔對照與後續補圖不另計，同一則留言拆成多題時各算一次。頁面不顯示人數，新增題目或來源後執行 npm run rank 重新統計。",
   "priorityQuestionIds": [
@@ -1301,7 +1301,7 @@
     }
   ],
   "classroomImports": {
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-18",
     "sourceUrl": "https://sat.cool/classroom/201",
     "pagesReviewed": [
       1,
@@ -1309,13 +1309,77 @@
     ],
     "pagesShownInExport": 7,
     "summary": {
-      "threadsReviewed": 35,
-      "newQuestions": 21,
+      "threadsReviewed": 39,
+      "newQuestions": 25,
       "updatedQuestions": 11,
-      "screenshotRefsInExports": 22,
-      "pendingReplies": 1
+      "screenshotRefsInExports": 23,
+      "pendingReplies": 0
     },
     "records": [
+      {
+        "recordId": "CLASS-46",
+        "date": "2026-12-13",
+        "page": 1,
+        "lesson": "CH 2-2｜AI 分身的離線知識庫建立",
+        "replyDates": [
+          "2026-12-18"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000089",
+            "part": "Obsidian 知識庫放本機或 NAS"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-47",
+        "date": "2026-12-18",
+        "page": 1,
+        "lesson": "不分單元",
+        "replyDates": [
+          "2026-12-18"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000086",
+            "part": "Muse，Grok Bot，Duet 能不能和 Hermes Agent 串接"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-48",
+        "date": "2026-12-18",
+        "page": 1,
+        "lesson": "不分單元",
+        "replyDates": [
+          "2026-12-18"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000087",
+            "part": "Muse 同步到 Obsidian，Grok Bot 定時查看交接事項"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-49",
+        "date": "2026-12-18",
+        "page": 1,
+        "lesson": "不分單元",
+        "replyDates": [
+          "2026-12-18"
+        ],
+        "screenshotRefs": 1,
+        "subquestions": [
+          {
+            "questionId": "qa-000088",
+            "part": "檔案放 GitHub 讓不同 AI 交接，能否換成 Notion，Trello，Google 文件"
+          }
+        ]
+      },
       {
         "recordId": "CLASS-41",
         "date": "2026-11-30",
@@ -1887,18 +1951,7 @@
         ]
       }
     ],
-    "pending": [
-      {
-        "recordId": "CLASS-46",
-        "date": "2026-12-13",
-        "page": 1,
-        "lesson": "CH 2-2｜AI 分身的離線知識庫建立",
-        "replyDates": [],
-        "screenshotRefs": 0,
-        "status": "講師尚未回覆，待回覆後成題（Obsidian 知識庫放本機或 NAS）",
-        "subquestions": []
-      }
-    ],
+    "pending": [],
     "pagesScanned": 7
   },
   "askCounts": {
@@ -2001,6 +2054,22 @@
     "qa-000024": {
       "total": 2,
       "afterOpen": 0
+    },
+    "qa-000086": {
+      "total": 1,
+      "afterOpen": 1
+    },
+    "qa-000087": {
+      "total": 1,
+      "afterOpen": 1
+    },
+    "qa-000088": {
+      "total": 1,
+      "afterOpen": 1
+    },
+    "qa-000089": {
+      "total": 1,
+      "afterOpen": 1
     },
     "qa-000084": {
       "total": 1,

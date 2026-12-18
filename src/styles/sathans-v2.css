@@ -228,6 +228,8 @@
 .zh-ui .prose ol>li::before{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:14px;}
 .zh-ui .short-answer code,.zh-ui .prose code,.zh-ui .error-text code{background:var(--paper);border:1px solid var(--hair);color:var(--ink);}
 .zh-ui .prose pre,.zh-ui .error-text pre,.zh-ui .prose th{background:var(--surface);border-color:var(--hair);}
+/* 整段複製用的區塊：不套行內程式碼的底色與框線，長句自動換行，手機不會被切掉。 */
+.zh-ui .prose pre code{background:transparent;border:0;padding:0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere;}
 .zh-ui .answer-caution{background:var(--flare-wash);border-color:var(--flare);color:var(--text);}
 .zh-ui .pagination a,.zh-ui .outline-button{background:var(--surface);border-color:var(--hair);color:var(--ink);}
 .zh-ui .mobile-menu nav{background:var(--surface);border-color:var(--hair);}
