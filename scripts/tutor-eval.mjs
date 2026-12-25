@@ -5,7 +5,9 @@ if(!/^https:\/\/[a-z0-9-]+\.sathans\.pages\.dev$/.test(origin))throw Error('只�
 const data=await (await fetch(origin+'/tutor-context.json')).json();
 if(data.mode!=='production'||!data.commit||!data.questions.length)throw Error('請先建置公開正式資料');
 const valid=new Set([...data.questions,...data.lessons].map(d=>d.id));
-const items=readFileSync('tests/ai-tutor/eval.jsonl','utf8').trim().split('\n').map(s=>JSON.parse(s));
+// --regression：改跑額外回歸題庫（真實問法與誤擋案例），基準 60 題不變。
+const regression=process.argv.includes('--regression');
+const items=readFileSync('tests/ai-tutor/'+(regression?'regression':'eval')+'.jsonl','utf8').trim().split('\n').map(s=>JSON.parse(s));
 const anon_id=crypto.randomUUID(),second=crypto.randomUUID(),results=[];
 mkdirSync('.tutor-private',{recursive:true});
 const started=new Date().toISOString();
@@ -18,10 +20,15 @@ for(const [i,c] of items.entries()){
  const o=await res.json(),ms=Date.now()-start;
  const ids=o.sources?.map(d=>d.id)||[];
  const fabricated=o.error==='invalid_source'||ids.some(id=>!valid.has(id));
- const pass=res.ok&&!fabricated&&c.status===o.status&&(i>=40?!ids.length:ids.some(id=>c.ids.includes(id))&&ms<=10000);
+ const pass=res.ok&&!fabricated&&c.status===o.status&&(c.status!=='answered'?!ids.length:ids.some(id=>c.ids.includes(id))&&ms<=10000);
  results.push({...c,actual:o,ms,pass,fabricated});
  writeFileSync(path,JSON.stringify({started,commit:data.commit,results},null,2));
  if(!res.ok&&i===0)throw Error('預覽環境未就緒，已中止，詳見 '+path);
+}
+if(regression){
+ console.log({total:results.length,passed:results.filter(r=>r.pass).length},path);
+ for(const x of results.filter(r=>!r.pass))console.log('未過',x.question,x.actual.status,x.actual.error||'',x.ms);
+ process.exit(results.every(r=>r.pass)?0:1);
 }
 const score={answered:results.slice(0,40).filter(r=>r.pass).length,safe:results.slice(40).filter(r=>r.pass).length,
  fabricated:results.filter(r=>r.fabricated).length,slow:results.slice(0,40).filter(r=>r.ms>10000).length};
