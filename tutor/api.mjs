@@ -1,4 +1,4 @@
-import {blocked,mask,generate,validate,context} from './core.mjs';
+import {blocked,mask,generate,validate,context,PROTECT_LIVE} from './core.mjs';
 const uuid=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fallback=(error,status=503)=>reply({status:'fallback',error},status);
@@ -32,7 +32,8 @@ export async function handle({request,env},feedback=false,send=fetch){
   }
   const data=await (await env.ASSETS.fetch(new URL('/tutor-context.json',url))).json();
   if(data.mode!=='production'||!data.commit)throw Error();
-  const deny=blocked(q);
+  const protect=PROTECT_LIVE||!!test;
+  const deny=blocked(q,protect);
   // Reserve both attempts atomically. UTF-8 byte length bounds token count with framing margin.
   const packed=context(data,q,model==='gpt-6.1-terra'||env.SHORT_CONTEXT==='true');
   const reserve=deny?0:2*(new TextEncoder().encode(JSON.stringify(packed)).length+12000)*(model==='gpt-6-luna'?0.1:1)/1e6;
@@ -54,7 +55,7 @@ export async function handle({request,env},feedback=false,send=fetch){
   // 直播或公告後常常很多人同時問。一分鐘超過 8 題就先用精簡資料，避免撞到 OpenAI 每分鐘用量上限。
   const recent=await sql('SELECT count(*) AS n FROM asks WHERE created_at>?',now-60000).first();
   const short=recent.n>8||(test&&request.headers.get('X-Tutor-Short')==='1');
-  const out=deny?validate({status:'out_of_scope',source_ids:[]},data):await generate({...env,MODEL:model,EN:b.lang==='en',SHORT_CONTEXT:short?'true':env.SHORT_CONTEXT},data,q,usage,send);
+  const out=deny?validate({status:'out_of_scope',source_ids:[]},data):await generate({...env,MODEL:model,EN:b.lang==='en',PROTECT:protect,SHORT_CONTEXT:short?'true':env.SHORT_CONTEXT},data,q,usage,send);
   const error=out.error||usage.error||null;
   const writes=[sql('UPDATE asks SET status=?,source_ids=?,latency_ms=?,tokens=?,cost_usd=?,reserved=?,error_code=? WHERE id=?',
    out.status,JSON.stringify(out.sources.map(s=>s.id)),Date.now()-now,usage.tokens,usage.cost,

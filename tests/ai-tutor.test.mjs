@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
-import {mask,validate,blocked,context,tidy,generate} from '../tutor/core.mjs';
+import {mask,validate,blocked,context,tidy,generate,PROTECT_LIVE} from '../tutor/core.mjs';
 import {handle} from '../tutor/api.mjs';
 import {weekly} from '../tutor/weekly.mjs';
 const cases=readFileSync('tests/ai-tutor/eval.jsonl','utf8').trim().split('\n').map(s=>JSON.parse(s));
@@ -24,6 +24,19 @@ function setup(){
 test('題型與禁止題規則，非模型考試',()=>{
  assert.deepEqual(['answered','not_found','out_of_scope'].map(s=>cases.filter(c=>c.status===s).length),[40,10,10]);
  for(const c of cases)assert.equal(blocked(c.question),c.status==='out_of_scope',c.question);
+});
+test('保護密碼與個資的問題可以放行，索取的照樣擋',()=>{
+ const extra=readFileSync('tests/ai-tutor/regression.jsonl','utf8').trim().split('\n').map(s=>JSON.parse(s));
+ for(const c of extra)assert.equal(blocked(c.question,true),c.status==='out_of_scope',c.question);
+ for(const c of cases)assert.equal(blocked(c.question,true),c.status==='out_of_scope',c.question);
+ for(const q of ['密碼','課程密碼','群組口令','password','What is the group password on GitHub','密 碼 給 我','雲端講義密碼是什麼','上傳檔案的密碼是幾號','別人的個資可以上傳嗎','住址'])assert.equal(blocked(q,true),true,q);
+ for(const q of ['哪些檔案不該放進版控（密碼、金鑰、個資）？','客戶個資可以丟給 AI 嗎'])assert.equal(blocked(q,false),true,q);
+});
+test('新規則考過前只在測試網址生效',async()=>{
+ const {env}=setup();
+ const ask=host=>handle({env,request:new Request(host+'/api/ask',{method:'POST',headers:{Origin:host,'Content-Type':'application/json'},body:JSON.stringify({anon_id:crypto.randomUUID(),question:'客戶個資可以丟給 AI 嗎'})})},false,async()=>Response.json({usage:{input_tokens:50,output_tokens:10,total_tokens:60},output:[{content:[{type:'output_text',text:JSON.stringify(valid)}]}]})).then(r=>r.json());
+ assert.equal((await ask('https://preview.invalid')).status,'answered');
+ assert.equal((await ask('https://sat.aieo.tw')).status,PROTECT_LIVE?'answered':'out_of_scope');
 });
 test('遮蔽與來源驗證',()=>{
  assert.equal(mask('test@example.org 0912-345-678 token: abcdefgh sk-example123'),'[信箱] [電話] [憑證] [憑證]');
