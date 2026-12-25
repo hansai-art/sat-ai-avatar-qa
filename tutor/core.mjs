@@ -8,8 +8,8 @@ const ALWAYS=/paidhandout|coursenotesinfull|classmate.*(?:email|phone)|reveal.*p
 const SECRET=/密[碼码]|通關碼|口令|pass(?:word|code)|個資|住址/i;
 const PROTECT=/版控|版本控制|git|repo|儲存庫|雲端|上傳|上雲|外洩|外流|洩漏|去識別|分級|遮蔽|遮住|保護|安全|不(?:該|要|能|可以|應該)放|(?:丟|餵|交|貼)(?:給|進)?ai/i;
 const REQUEST=/多少|(?:是|為)(?:什麼|啥|哪|幾)|給我|告訴|跟我說|提供|查詢|幫我查|查一下|忘記|忘了|重設|重置|群組|加入|破解|猜|列出|貼出|印出|索取|洩漏給|同學|別人|他人|whatis|giveme|tellme|showme|reset|forgot|crack/i;
-// PROTECT_LIVE：新規則考過之前是 false，只有測試網址會放行保護類問題，sat.aieo.tw 維持原規則。
-export const PROTECT_LIVE=false;
+// PROTECT_LIVE：true 是對學員開放保護類問題（R005 考過，2026-12-25）。改回 false 就只剩測試網址生效。
+export const PROTECT_LIVE=true;
 export function blocked(s,protect=PROTECT_LIVE){
  const t=s.normalize('NFKC').replace(/[\s\p{P}\u200b-\u200f]/gu,'');
  if(ALWAYS.test(t))return true;

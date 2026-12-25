@@ -32,7 +32,7 @@ test('保護密碼與個資的問題可以放行，索取的照樣擋',()=>{
  for(const q of ['密碼','課程密碼','群組口令','password','What is the group password on GitHub','密 碼 給 我','雲端講義密碼是什麼','上傳檔案的密碼是幾號','別人的個資可以上傳嗎','住址'])assert.equal(blocked(q,true),true,q);
  for(const q of ['哪些檔案不該放進版控（密碼、金鑰、個資）？','客戶個資可以丟給 AI 嗎'])assert.equal(blocked(q,false),true,q);
 });
-test('新規則考過前只在測試網址生效',async()=>{
+test('PROTECT_LIVE 決定學員端是否適用新規則，測試網址一律適用',async()=>{
  const {env}=setup();
  const ask=host=>handle({env,request:new Request(host+'/api/ask',{method:'POST',headers:{Origin:host,'Content-Type':'application/json'},body:JSON.stringify({anon_id:crypto.randomUUID(),question:'客戶個資可以丟給 AI 嗎'})})},false,async()=>Response.json({usage:{input_tokens:50,output_tokens:10,total_tokens:60},output:[{content:[{type:'output_text',text:JSON.stringify(valid)}]}]})).then(r=>r.json());
  assert.equal((await ask('https://preview.invalid')).status,'answered');
