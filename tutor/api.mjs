@@ -26,7 +26,7 @@ export async function handle({request,env},feedback=false,send=fetch){
   const q=mask(b.question.trim());
   if(env.AI_TUTOR_ENABLED!=='true'||!(await sql("SELECT enabled FROM switches WHERE name=?",'tutor').first()).enabled)return fallback('disabled');
   const model=env.MODEL||'gpt-6-luna';
-  const cap=Number(env.MONTHLY_USD||20);
+  const cap=Number(env.MONTHLY_USD||10);
   if(!env.OPENAI_API_KEY||!['gpt-6-luna','gpt-6.1-terra'].includes(model)||!(cap>0&&cap<=20)){
    await event('configuration').run();return fallback('configuration');
   }
