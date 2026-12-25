@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-18",
-  "scope": "使用者提供資料夾內 Q001 至 Q066 的全部 66 筆問答紀錄，逐筆讀取正文與後續補充。另保留原版 CLASS 存檔映射，不代表平台未提供的其他頁面。 另核對上課教室「全部單元」第 1–2 頁，2026-11-28 也看過第 3–7 頁，沒有新的提問或回覆，逐筆對照列於 classroomImports。 2026-12-13 再核對上課教室「全部」7 頁，11/28 之後新增 6 串（第 1 頁），5 串已回覆並成題 qa-000081 至 qa-000085，1 串（CLASS-46）講師尚未回覆暫不成題。公開留言頁 11/12 之後沒有新留言。 2026-12-18 再核對上課教室「全部」第 1 頁，CLASS-46 與新增的 CLASS-47 至 49 講師都已回覆，成題 qa-000086 至 qa-000089。這次沒有重看第 2 頁之後與公開留言頁。",
+  "date": "2026-12-25",
+  "scope": "使用者提供資料夾內 Q001 至 Q066 的全部 66 筆問答紀錄，逐筆讀取正文與後續補充。另保留原版 CLASS 存檔映射，不代表平台未提供的其他頁面。 另核對上課教室「全部單元」第 1–2 頁，2026-11-28 也看過第 3–7 頁，沒有新的提問或回覆，逐筆對照列於 classroomImports。 2026-12-13 再核對上課教室「全部」7 頁，11/28 之後新增 6 串（第 1 頁），5 串已回覆並成題 qa-000081 至 qa-000085，1 串（CLASS-46）講師尚未回覆暫不成題。公開留言頁 11/12 之後沒有新留言。 2026-12-18 再核對上課教室「全部」第 1 頁，CLASS-46 與新增的 CLASS-47 至 49 講師都已回覆，成題 qa-000086 至 qa-000089。這次沒有重看第 2 頁之後與公開留言頁。 2026-12-25 核對上課教室「全部」第 1 頁，新增 3 串，講師都已回覆，其中 2 串成題 qa-000090 與 qa-000091。另一串問 12/18 直播回放的上架時間，屬於短期資訊，沒有成題也不列入對照。這次沒有重看第 2 頁之後與公開留言頁。",
   "summary": {
     "sourceRecords": 66,
     "recordsWithQuestions": 61,
     "nonQuestionRecords": 5,
     "mappedSubquestions": 104,
-    "publishedQuestions": 89,
-    "addedQuestions": 54
+    "publishedQuestions": 91,
+    "addedQuestions": 56
   },
   "ranking": "首頁「新手最常卡住」依 09/12 第一筆跟課實作提問之後的不同留言串數排序，同數再看全部留言串數與最近提問日期，其餘題目依全部留言串數排序。只算原始紀錄，上課教室與公開留言的匯入紀錄，舊課堂存檔對照與後續補圖不另計，同一則留言拆成多題時各算一次。頁面不顯示人數，新增題目或來源後執行 npm run rank 重新統計。",
   "priorityQuestionIds": [
@@ -1301,7 +1301,7 @@
     }
   ],
   "classroomImports": {
-    "checkedAt": "2026-12-18",
+    "checkedAt": "2026-12-25",
     "sourceUrl": "https://sat.cool/classroom/201",
     "pagesReviewed": [
       1,
@@ -1309,13 +1309,45 @@
     ],
     "pagesShownInExport": 7,
     "summary": {
-      "threadsReviewed": 39,
-      "newQuestions": 25,
+      "threadsReviewed": 41,
+      "newQuestions": 27,
       "updatedQuestions": 11,
       "screenshotRefsInExports": 23,
       "pendingReplies": 0
     },
     "records": [
+      {
+        "recordId": "CLASS-50",
+        "date": "2026-12-24",
+        "page": 1,
+        "lesson": "不分單元",
+        "replyDates": [
+          "2026-12-25"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000090",
+            "part": "設定檔用 Git 管理的分層，排除清單與改版後驗證"
+          }
+        ]
+      },
+      {
+        "recordId": "CLASS-51",
+        "date": "2026-12-25",
+        "page": 1,
+        "lesson": "不分單元",
+        "replyDates": [
+          "2026-12-25"
+        ],
+        "screenshotRefs": 0,
+        "subquestions": [
+          {
+            "questionId": "qa-000091",
+            "part": "多個 Agent 共用任務板的領取，租約，防重放與 fencing token"
+          }
+        ]
+      },
       {
         "recordId": "CLASS-46",
         "date": "2026-12-13",
@@ -2054,6 +2086,14 @@
     "qa-000024": {
       "total": 2,
       "afterOpen": 0
+    },
+    "qa-000091": {
+      "total": 1,
+      "afterOpen": 1
+    },
+    "qa-000090": {
+      "total": 1,
+      "afterOpen": 1
     },
     "qa-000086": {
       "total": 1,

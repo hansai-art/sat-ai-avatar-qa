@@ -354,5 +354,13 @@
   "qa-000089": [
     "Should my Obsidian vault live on my computer or a NAS?",
     "Keep it on your computer and use the NAS for backup. If you switch computers or mainly use cloud AI, Google Drive is more convenient."
+  ],
+  "qa-000090": [
+    "How do I manage my AI Avatar files with Git?",
+    "Use a private repository with AGENTS.md as the single entry point. Never commit passwords, keys, login files or client data. After each change, rerun three fixed test tasks and compare the results."
+  ],
+  "qa-000091": [
+    "How do I stop agents from claiming the same task?",
+    "Check and claim in one database step. With two or three agents, let one assign the work. If all are Hermes on one computer, use its built-in Kanban board."
   ]
 }
